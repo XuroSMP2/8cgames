@@ -17,3 +17,5 @@ Acht Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten.
 
 Klotzwelt braucht Maus und Tastatur; die Welt wird nicht gespeichert.
 
+
+**Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.
