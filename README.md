@@ -1,8 +1,10 @@
 # 8cgames
 
-Acht Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am PC und am Handy.
+50 Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am PC und am Handy.
 
 **Starten:** `index.html` im Browser öffnen.
+
+Die acht großen Spiele:
 
 | Spiel | Extras |
 |---|---|
@@ -14,6 +16,8 @@ Acht Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am P
 | Minenfeld | drei Größen, Bestzeiten |
 | 2048 | Zurück-Knopf, Spielstand bleibt |
 | Vier gewinnt | Computergegner oder zu zweit |
+
+Die 42 weiteren (Brett, Rätsel, Tempo, Glück, Action) laufen über `spiel.html` und stehen in `js/spiele/`. Ein neues Spiel ist ein `game(...)`-Aufruf in einer dieser Dateien.
 
 Bestwerte und Spielstände liegen nur im Browser des Spielers.
 

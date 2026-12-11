@@ -39,3 +39,7 @@ button.primary{background:var(--accent);color:#0b0d1c;font-weight:700}
  .klotz #bar button{flex:none}.klotz .bar{order:4}.klotz #bar.bar{order:3}
  .klotz .pad button{min-width:56px;min-height:52px}
 }
+.cell{margin:0;padding:0;display:flex;align-items:center;justify-content:center;line-height:1;border-radius:7px;font-weight:700}
+.cell.hl{background:#6a5acd!important;box-shadow:0 0 0 2px #ffd54a}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:12px}
+#search{font:inherit;width:min(360px,100%);background:var(--card);color:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px}

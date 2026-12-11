@@ -1,17 +1,27 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8cgames</title><meta name="description" content="Acht Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body>
-<h1 style="font-size:2.6rem;margin-top:24px">🎮 8cgames</h1><p class="hint">Acht Spiele direkt im Browser. Ohne Installation, ohne Anmeldung, auch fürs Handy.</p>
+<title>8cgames</title><meta name="description" content="50 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body>
+<h1 style="font-size:2.6rem;margin-top:24px">🎮 8cgames</h1><p class="hint">50 Spiele direkt im Browser. Ohne Installation, ohne Anmeldung, auch fürs Handy.</p>
+<input id="search" type="search" placeholder="🔍 Spiel suchen …" aria-label="Spiel suchen"><div class="filters" id="filters"></div>
 <div class="menu">
-<a class="big" href="klotzwelt.html"><i>⛏️</i><b>Klotzwelt</b><span>3D-Welt erkunden, abbauen, bauen und speichern</span></a>
-<a href="schlange.html" data-k="schlange" data-l="Rekord"><i>🐍</i><b>Schlange</b><span>Fressen und wachsen</span></a>
-<a href="blockfall.html" data-k="blockfall" data-l="Rekord"><i>🧱</i><b>Blockfall</b><span>Fallende Steine stapeln</span></a>
-<a href="paddelduell.html"><i>🏓</i><b>Paddelduell</b><span>Allein oder zu zweit</span></a>
-<a href="mauerbrecher.html" data-k="mauer" data-l="Rekord"><i>💥</i><b>Mauerbrecher</b><span>Level und Bonus-Kapseln</span></a>
-<a href="minenfeld.html" data-k="mine0" data-l="Bestzeit (s)"><i>💣</i><b>Minenfeld</b><span>Drei Schwierigkeiten</span></a>
-<a href="2048.html" data-k="2048" data-l="Rekord"><i>🔢</i><b>2048</b><span>Zahlen verschmelzen</span></a>
-<a href="viergewinnt.html"><i>🔴</i><b>Vier gewinnt</b><span>Gegen Computer oder Freund</span></a>
+<a class="big" href="klotzwelt.html" data-c="Action"><i>⛏️</i><b>Klotzwelt</b><span>3D-Welt erkunden, abbauen, bauen und speichern</span></a>
+<a href="schlange.html" data-c="Action" data-k="schlange" data-l="Rekord"><i>🐍</i><b>Schlange</b><span>Fressen und wachsen</span></a>
+<a href="blockfall.html" data-c="Rätsel" data-k="blockfall" data-l="Rekord"><i>🧱</i><b>Blockfall</b><span>Fallende Steine stapeln</span></a>
+<a href="paddelduell.html" data-c="Action"><i>🏓</i><b>Paddelduell</b><span>Allein oder zu zweit</span></a>
+<a href="mauerbrecher.html" data-c="Action" data-k="mauer" data-l="Rekord"><i>💥</i><b>Mauerbrecher</b><span>Level und Bonus-Kapseln</span></a>
+<a href="minenfeld.html" data-c="Rätsel" data-k="mine0" data-l="Bestzeit (s)"><i>💣</i><b>Minenfeld</b><span>Drei Schwierigkeiten</span></a>
+<a href="2048.html" data-c="Rätsel" data-k="2048" data-l="Rekord"><i>🔢</i><b>2048</b><span>Zahlen verschmelzen</span></a>
+<a href="viergewinnt.html" data-c="Brett"><i>🔴</i><b>Vier gewinnt</b><span>Gegen Computer oder Freund</span></a>
 </div>
-<script src="js/common.js"></script>
-<script>document.querySelectorAll('[data-k]').forEach(a=>{const v=store.get(a.dataset.k,null);if(v!==null)a.insertAdjacentHTML('beforeend',`<em>🏆 ${a.dataset.l}: ${+v}</em>`)})</script>
+<script src="js/common.js"></script><script src="js/engine.js"></script>
+<script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script>
+<script>
+const menu=document.querySelector('.menu');
+for(const g of Object.values(GAMES))menu.insertAdjacentHTML('beforeend',`<a href="spiel.html?s=${g.id}" data-c="${g.cat}" data-k="${g.id}" data-l="${g.low?'Bestwert':'Rekord'}"><i>${g.icon}</i><b>${g.name}</b><span>${g.cat}</span></a>`);
+document.querySelectorAll('[data-k]').forEach(a=>{const v=store.get(a.dataset.k,null);if(v!==null)a.insertAdjacentHTML('beforeend',`<em>🏆 ${a.dataset.l}: ${+v}</em>`)});
+let cat='Alle';
+const filter=()=>{const q=$('search').value.trim().toLowerCase();for(const a of menu.children)a.hidden=!((cat=='Alle'||a.dataset.c==cat)&&a.textContent.toLowerCase().includes(q))};
+for(const c of['Alle','Action','Brett','Rätsel','Tempo','Glück']){const b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';b.onclick=()=>{cat=c;for(const x of $('filters').children)x.classList.toggle('on',x==b);filter()};$('filters').appendChild(b)}
+$('search').oninput=filter;
+</script>
 </body></html>

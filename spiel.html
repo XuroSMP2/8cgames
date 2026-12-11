@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiel · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1 id="title"></h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint" id="hint"></p><div id="info"></div>
+<div class="stage" id="stage"></div>
+<div class="bar" id="bar"></div><div class="bar"><button id="restart">↻ Neu starten</button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/engine.js"></script>
+<script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script>
+<script>
+const G=GAMES[new URLSearchParams(location.search).get('s')];
+if(!G){location.replace('index.html')}else{document.title=G.name+' · 8cgames';$('title').textContent=G.name;$('hint').textContent=G.hint;boot(G)}
+</script></body></html>
