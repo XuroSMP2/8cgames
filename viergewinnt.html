@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vier gewinnt</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Vier gewinnt</h1><p>Zwei Spieler abwechselnd · Spalte anklicken</p><p id="info"></p>
-<canvas id="c" width="490" height="420"></canvas><button onclick="reset()">Neu</button>
-<script src="js/viergewinnt.js"></script></body></html>
+<title>Vier gewinnt · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>Vier gewinnt</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">Spalte anklicken oder Tasten 1–7 · vier in einer Reihe gewinnen</p><div id="info"></div>
+<div class="stage"><canvas id="c" width="490" height="420"></canvas></div><div class="bar"><select id="mode"><option value="2">Computer: leicht</option><option value="4" selected>Computer: mittel</option><option value="6">Computer: schwer</option><option value="0">Zu zweit</option></select><button id="new">Neu</button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/viergewinnt.js"></script></body></html>

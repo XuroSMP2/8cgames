@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Schlange</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Schlange</h1><p>Pfeiltasten oder WASD · Leertaste: neu</p><p id="info"></p>
-<canvas id="c" width="400" height="400"></canvas>
-<script src="js/schlange.js"></script></body></html>
+<title>Schlange · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>Schlange</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">Pfeiltasten, WASD oder wischen · P oder Leertaste: Pause · goldene Früchte bringen 5 Punkte</p><div id="info"></div>
+<div class="stage"><canvas id="c" width="480" height="480"></canvas></div><div class="bar"><button id="wrap"></button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/schlange.js"></script></body></html>

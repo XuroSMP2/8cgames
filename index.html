@@ -1,12 +1,17 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8 Spiele</title><link rel="stylesheet" href="style.css"></head><body><h1>🎮 8 Spiele</h1><p>Direkt im Browser, ohne Installation.</p><div class="menu">
-<a href="klotzwelt.html"><b>⛏️ Klotzwelt</b><span>3D-Klötzchenwelt: abbauen und bauen</span></a>
-<a href="schlange.html"><b>🐍 Schlange</b><span>Fressen und wachsen</span></a>
-<a href="blockfall.html"><b>🧱 Blockfall</b><span>Fallende Steine stapeln</span></a>
-<a href="paddelduell.html"><b>🏓 Paddelduell</b><span>Gegen den Computer</span></a>
-<a href="mauerbrecher.html"><b>💥 Mauerbrecher</b><span>Alle Steine abräumen</span></a>
-<a href="minenfeld.html"><b>💣 Minenfeld</b><span>Minen finden ohne Boom</span></a>
-<a href="2048.html"><b>🔢 2048</b><span>Zahlen verschmelzen</span></a>
-<a href="viergewinnt.html"><b>🔴 Vier gewinnt</b><span>Für zwei Spieler</span></a>
-</div></body></html>
+<title>8cgames</title><meta name="description" content="Acht Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body>
+<h1 style="font-size:2.6rem;margin-top:24px">🎮 8cgames</h1><p class="hint">Acht Spiele direkt im Browser. Ohne Installation, ohne Anmeldung, auch fürs Handy.</p>
+<div class="menu">
+<a class="big" href="klotzwelt.html"><i>⛏️</i><b>Klotzwelt</b><span>3D-Welt erkunden, abbauen, bauen und speichern</span></a>
+<a href="schlange.html" data-k="schlange" data-l="Rekord"><i>🐍</i><b>Schlange</b><span>Fressen und wachsen</span></a>
+<a href="blockfall.html" data-k="blockfall" data-l="Rekord"><i>🧱</i><b>Blockfall</b><span>Fallende Steine stapeln</span></a>
+<a href="paddelduell.html"><i>🏓</i><b>Paddelduell</b><span>Allein oder zu zweit</span></a>
+<a href="mauerbrecher.html" data-k="mauer" data-l="Rekord"><i>💥</i><b>Mauerbrecher</b><span>Level und Bonus-Kapseln</span></a>
+<a href="minenfeld.html" data-k="mine0" data-l="Bestzeit (s)"><i>💣</i><b>Minenfeld</b><span>Drei Schwierigkeiten</span></a>
+<a href="2048.html" data-k="2048" data-l="Rekord"><i>🔢</i><b>2048</b><span>Zahlen verschmelzen</span></a>
+<a href="viergewinnt.html"><i>🔴</i><b>Vier gewinnt</b><span>Gegen Computer oder Freund</span></a>
+</div>
+<script src="js/common.js"></script>
+<script>document.querySelectorAll('[data-k]').forEach(a=>{const v=store.get(a.dataset.k,null);if(v!==null)a.insertAdjacentHTML('beforeend',`<em>🏆 ${a.dataset.l}: ${+v}</em>`)})</script>
+</body></html>

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blockfall</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Blockfall</h1><p>← → bewegen · ↑ drehen · ↓ schneller · Leertaste fallen lassen · R neu</p><p id="info"></p>
-<canvas id="c" width="250" height="500"></canvas>
-<script src="js/blockfall.js"></script></body></html>
+<title>Blockfall · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>Blockfall</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">← → bewegen · ↑ drehen · ↓ schneller · Leertaste fallen lassen · C halten · P Pause</p><div id="info"></div>
+<div class="stage"><canvas id="c" width="420" height="600"></canvas></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/blockfall.js"></script></body></html>

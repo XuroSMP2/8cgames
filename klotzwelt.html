@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Klotzwelt</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Klotzwelt</h1><p>Klicken zum Starten · WASD laufen · Leertaste springen · Maus umsehen · Linksklick abbauen · Rechtsklick setzen · 1–5 Block wählen · Esc Pause</p><p id="info"></p>
-<div style="position:relative;max-width:100%"><canvas id="c" width="960" height="600"></canvas><div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;pointer-events:none">+</div></div><div id="bar"></div>
-<script src="js/klotzwelt.js"></script></body></html>
+<title>Klotzwelt · 8cgames</title><link rel="stylesheet" href="style.css"></head><body class="klotz">
+<header><a href="index.html">← Alle Spiele</a><h1>Klotzwelt</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">WASD laufen · Leertaste springen · F fliegen (Leertaste hoch, Shift runter) · Linksklick abbauen · Rechtsklick setzen · 1–9 oder Mausrad: Block · Esc Pause. Am Handy: wischen zum Umsehen.</p><div id="info"></div>
+<div class="stage"><canvas id="c" width="960" height="600"></canvas><div id="cross" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;pointer-events:none;text-shadow:0 0 3px #000">+</div></div><div class="bar" id="bar"></div><div class="bar"><button id="save">💾 Speichern</button><button id="new">🌍 Neue Welt</button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/klotzwelt.js"></script></body></html>

@@ -1,21 +1,20 @@
 # 8cgames
 
-Acht Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten.
+Acht Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am PC und am Handy.
 
 **Starten:** `index.html` im Browser öffnen.
 
-| Spiel | Prinzip |
+| Spiel | Extras |
 |---|---|
-| Klotzwelt | 3D-Bauspiel im Stil von Minecraft (eigener Nachbau, nicht das Original) |
-| Schlange | Snake-Klassiker |
-| Blockfall | fallende Steine |
-| Paddelduell | Paddel gegen Computer |
-| Mauerbrecher | Breakout-Prinzip |
-| Minenfeld | Minesweeper-Prinzip |
-| 2048 | Zahlenpuzzle |
-| Vier gewinnt | zwei Spieler |
+| Klotzwelt | 3D-Bauspiel: 10 Blöcke, Wasser, Fliegen, Tag und Nacht, Speichern |
+| Schlange | Bonusfrüchte, offene oder tödliche Wände |
+| Blockfall | Vorschau, Halten, Schattenstein, Level |
+| Paddelduell | drei Stärken oder zu zweit |
+| Mauerbrecher | Level, Bonus-Kapseln |
+| Minenfeld | drei Größen, Bestzeiten |
+| 2048 | Zurück-Knopf, Spielstand bleibt |
+| Vier gewinnt | Computergegner oder zu zweit |
 
-Klotzwelt braucht Maus und Tastatur; die Welt wird nicht gespeichert.
-
+Bestwerte und Spielstände liegen nur im Browser des Spielers.
 
 **Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.

@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Paddelduell</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Paddelduell</h1><p>Maus oder Finger bewegen · du bist links · wer zuerst 7 hat · Klick nach Spielende: neu</p><p id="info"></p>
-<canvas id="c" width="600" height="400"></canvas>
-<script src="js/paddelduell.js"></script></body></html>
+<title>Paddelduell · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>Paddelduell</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">Maus oder Finger ziehen · Tasten W/S und ↑/↓ · wer zuerst 7 hat · P Pause</p><div id="info"></div>
+<div class="stage"><canvas id="c" width="600" height="400"></canvas></div><div class="bar"><select id="mode"><option value="3">Leicht</option><option value="4.5" selected>Mittel</option><option value="6.5">Schwer</option><option value="0">Zu zweit</option></select></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/paddelduell.js"></script></body></html>

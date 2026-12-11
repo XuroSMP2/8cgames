@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2048</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>2048</h1><p>Pfeiltasten oder wischen · gleiche Zahlen verschmelzen</p><p id="info"></p>
-<div id="b" style="display:grid;grid-template-columns:repeat(4,80px);gap:8px;touch-action:none"></div><button onclick="reset()">Neu</button>
-<script src="js/2048.js"></script></body></html>
+<title>2048 · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>2048</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">Pfeiltasten, WASD oder wischen · gleiche Zahlen verschmelzen · Spielstand bleibt erhalten</p><div id="info"></div>
+<div class="stage"><div id="b" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:min(360px,92vw);padding:8px;background:#1a1e36;border-radius:12px;touch-action:none"></div></div><div class="bar"><button id="undo">↶ Zurück</button><button id="new">Neu</button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/2048.js"></script></body></html>

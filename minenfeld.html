@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Minenfeld</title><link rel="stylesheet" href="style.css"></head><body>
-<a href="index.html">← Alle Spiele</a><h1>Minenfeld</h1><p>Klick: aufdecken · Rechtsklick oder lange drücken: Flagge</p><p id="info"></p>
-<div id="b" style="display:grid;grid-template-columns:repeat(9,36px);gap:3px"></div><button onclick="reset()">Neu</button>
-<script src="js/minenfeld.js"></script></body></html>
+<title>Minenfeld · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>Minenfeld</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<p class="hint">Klick deckt auf · Rechtsklick oder 🚩-Modus setzt Flaggen · Klick auf eine Zahl öffnet die Nachbarn</p><div id="info"></div>
+<div class="stage" style="overflow:auto"><div id="b" style="display:grid;gap:3px;justify-content:safe center;padding:4px;min-height:200px"></div></div><div class="bar"><select id="level"><option value="0">Leicht 9×9</option><option value="1">Mittel 12×12</option><option value="2">Schwer 16×16</option></select><button id="flag">🚩 Modus</button><button id="new">Neu</button></div>
+<div class="pad" id="pad"></div>
+<script src="js/common.js"></script><script src="js/minenfeld.js"></script></body></html>

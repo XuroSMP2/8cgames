@@ -1,13 +1,41 @@
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#14161f;color:#eef0f6;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px;text-align:center}
-a{color:#8ab4ff}
-h1{margin:8px 0}
-p{margin:6px 0;color:#aab0c2}
-canvas{background:#0b0c12;border:2px solid #333a52;border-radius:8px;max-width:100%;height:auto;touch-action:none}
-button{font:inherit;background:#2b3150;color:#fff;border:0;border-radius:8px;padding:10px 16px;margin:4px;cursor:pointer}
-button:hover{background:#3b4370}
-.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%;max-width:900px;margin-top:16px}
-.menu a{background:#212539;border-radius:12px;padding:20px;text-decoration:none;color:#fff}
-.menu a:hover{background:#2d3352}
-.menu b{display:block;font-size:1.2rem;margin-bottom:6px}
-.menu span{color:#aab0c2;font-size:.9rem}
+:root{--bg:#0f1120;--card:#1a1e36;--line:#2e355c;--text:#eef0fb;--dim:#9aa2c7;--accent:#7c8cff}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -200px,#2a2f66,var(--bg)) fixed;color:var(--text);font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:12px 16px 32px;text-align:center}
+[hidden]{display:none!important}
+header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;max-width:960px;gap:8px}
+header a{justify-self:start;color:var(--dim);text-decoration:none}
+header button{justify-self:end}
+h1{margin:4px 0;font-size:1.6rem}
+.hint{margin:4px 0 8px;color:var(--dim);font-size:.9rem;max-width:640px}
+#info{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:4px 0 10px;min-height:34px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.chip b{margin-left:6px}
+.stage{position:relative;max-width:100%}
+canvas{display:block;background:#0a0b14;border:2px solid var(--line);border-radius:12px;max-width:100%;max-height:68vh;touch-action:none;margin:0 auto}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,9,20,.78);border-radius:12px;padding:12px;z-index:5}
+.overlay h2{margin:0 0 6px}
+.overlay p{margin:0 0 12px;color:var(--dim)}
+button,select{font:inherit;background:#2c3360;color:#fff;border:1px solid transparent;border-radius:10px;padding:9px 15px;margin:3px;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button:hover{background:#3a4380}
+button.on{border-color:#ffd54a}
+button.primary{background:var(--accent);color:#0b0d1c;font-weight:700}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:10px}
+.pad{display:none;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.pad button{min-width:62px;min-height:56px;font-size:1.3rem}
+@media (pointer:coarse){.pad{display:flex}}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;width:100%;max-width:900px;margin-top:20px}
+.menu a{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 14px;text-decoration:none;color:#fff;transition:transform .15s,border-color .15s}
+.menu a:hover,.menu a:focus-visible{transform:translateY(-4px);border-color:var(--accent)}
+.menu i{display:block;font-size:2.6rem;font-style:normal}
+.menu b{display:block;font-size:1.15rem;margin:8px 0 4px}
+.menu span{color:var(--dim);font-size:.9rem}
+.menu em{display:block;color:#ffd54a;font-size:.85rem;font-style:normal;margin-top:8px}
+.menu a.big{grid-column:1/-1;background:linear-gradient(135deg,#2f7a45,#1d3b57)}
+@media (max-width:520px){.menu{grid-template-columns:1fr 1fr;gap:10px}.menu a{padding:14px 8px}}
+@media (pointer:coarse){
+ .klotz .hint{display:none}
+ .klotz #info{display:none}
+ .klotz .stage{order:1}.klotz .pad{order:2}.klotz #bar{order:3;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;max-width:100%}
+ .klotz #bar button{flex:none}.klotz .bar{order:4}.klotz #bar.bar{order:3}
+ .klotz .pad button{min-width:56px;min-height:52px}
+}
