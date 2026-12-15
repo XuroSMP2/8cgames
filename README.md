@@ -21,4 +21,18 @@ Die 42 weiteren (Brett, Rätsel, Tempo, Glück, Action) laufen über `spiel.html
 
 Bestwerte und Spielstände liegen nur im Browser des Spielers.
 
+## Konten, Admin und Online-Spiele
+
+Online-Schach und Online-Vier-gewinnt (mit Elo, Uhr, Remis, Aufgeben, Bestenliste) laufen über eine Netlify Function (`netlify/functions/api.mjs`). Die Daten liegen in Netlify Blobs. Die Regeln stehen in `shared/rules.mjs` und gelten auf Server und im Browser.
+
+**Einrichtung in Netlify** (Site configuration → Environment variables):
+
+| Variable | Pflicht | Bedeutung |
+|---|---|---|
+| `ADMIN_PASSWORD` | ja | Passwort des Admin-Kontos |
+| `ADMIN_USER` | nein | Name des Admins (Standard: `admin`) |
+| `AUTH_SECRET` | nein | Schlüssel für Anmelde-Tokens (sonst automatisch erzeugt) |
+
+Danach unter `/admin` mit diesem Konto anmelden: Konten anlegen, sperren, löschen, Passwörter und Elo ändern, Partien abbrechen, Registrierung ein- und ausschalten.
+
 **Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.
