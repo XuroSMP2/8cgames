@@ -7,6 +7,17 @@ if(process.env.LOCAL_TEST){ // nur für lokale Tests: Speicher im Arbeitsspeiche
  const all={};getStore=({name})=>{const m=all[name]||(all[name]=new Map());return{
   async get(k){return m.has(k)?JSON.parse(m.get(k)):null},async setJSON(k,v){m.set(k,JSON.stringify(v))},
   async delete(k){m.delete(k)},async list(o){return{blobs:[...m.keys()].filter(k=>!o?.prefix||k.startsWith(o.prefix)).map(key=>({key}))}}}};
+}else if(process.env.STORAGE_DIR){ // eigener Server (z. B. Fly.io): Dateien auf einem Volume
+ const fs=await import('node:fs/promises'),path=await import('node:path'),root=path.resolve(process.env.STORAGE_DIR);
+ const enc=k=>String(k).split('/').map(x=>encodeURIComponent(x).replace(/\./g,'%2E')).join('/')+'.json';
+ const dec=f=>f.replace(/\.json$/,'').split('/').map(decodeURIComponent).join('/');
+ getStore=({name})=>{const dir=path.join(root,enc(name).replace(/\.json$/,'')),file=k=>path.join(dir,enc(k));return{
+  async get(k){try{return JSON.parse(await fs.readFile(file(k),'utf8'))}catch(e){if(e.code=='ENOENT')return null;throw e}},
+  async setJSON(k,v){const f=file(k);await fs.mkdir(path.dirname(f),{recursive:true});const t=f+'.'+process.pid+'.tmp';await fs.writeFile(t,JSON.stringify(v));await fs.rename(t,f)},
+  async delete(k){try{await fs.unlink(file(k))}catch(e){if(e.code!='ENOENT')throw e}},
+  async list(o){const out=[];const walk=async d=>{let es;try{es=await fs.readdir(path.join(dir,d),{withFileTypes:true})}catch(e){return}
+    for(const e of es){const rel=d?d+'/'+e.name:e.name;if(e.isDirectory())await walk(rel);else if(rel.endsWith('.json')){const key=dec(rel);if(!o?.prefix||key.startsWith(o.prefix))out.push({key})}}};
+   await walk('');return{blobs:out}}}}
 }else{({getStore}=await import('@netlify/blobs'))}
 const db=n=>getStore({name:n,consistency:'strong'});
 const get=(s,k)=>db(s).get(k,{type:'json'});

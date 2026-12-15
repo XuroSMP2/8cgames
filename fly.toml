@@ -1,0 +1,31 @@
+# Fly.io-Konfiguration. Den Namen "app" unten auf einen freien Namen ändern (oder `fly launch --copy-config` fragt danach).
+app = "8cgames"
+primary_region = "fra"
+
+[build]
+
+[env]
+  PORT = "8080"
+  STORAGE_DIR = "/data"
+
+[mounts]
+  source = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/healthz"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
