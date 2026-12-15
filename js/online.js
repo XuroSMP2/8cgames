@@ -11,7 +11,7 @@ async function start(){stop();gm=null;sel=null;ply=null;opened=false;
  const id=new URLSearchParams(location.search).get('id');
  try{me=await api('me')}catch(e){me=null;if(!e.status){app.innerHTML='<div class="panel">Online-Spiele laufen nur auf der veröffentlichten Seite, nicht aus einer lokalen Datei.</div>';return}}
  if(id)return watch(id);
- if(!me){app.innerHTML=`<div class="panel"><h2>Anmelden</h2><p>Für Online-Partien brauchst du ein Konto.</p><a href="konto.html?back=online.html?g=${G}"><button class="primary">Zur Anmeldung</button></a></div>`;return}
+ if(!me){app.innerHTML=`<div class="panel"><h2>Mitspielen</h2><p>Für Online-Partien brauchst du ein Konto. Es ist kostenlos, ohne E-Mail und in 10 Sekunden erstellt.</p><a href="konto.html?neu=1&back=online.html?g=${G}"><button class="primary">✨ Konto erstellen</button></a> <a href="konto.html?back=online.html?g=${G}"><button>Ich habe schon eins</button></a></div>`;return}
  lobby()}
 
 async function lobby(){

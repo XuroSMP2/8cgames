@@ -9,4 +9,4 @@ async function api(path,{method='GET',body}={}){
  if(!r.ok){if(r.status==401&&t)setToken(null);throw Object.assign(new Error(d.error||'Fehler '+r.status),{status:r.status})}
  return d}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-async function accountChip(el){try{const u=await api('me');el.textContent='👤 '+u.name}catch(e){el.textContent='👤 Anmelden'}}
+async function accountChip(el){try{const u=await api('me');el.textContent='👤 '+u.name}catch(e){el.textContent='✨ Konto erstellen';el.href='konto.html?neu=1'}}

@@ -1,13 +1,23 @@
 const app=document.getElementById('app');
 const back=(()=>{const b=new URLSearchParams(location.search).get('back');return b&&/^[a-z0-9_.\-?=&]+$/i.test(b)?b:null})();
+let mode=new URLSearchParams(location.search).get('neu')?'reg':'login';
 async function show(){
  let me=null,reg=true;try{reg=(await api('settings')).registration}catch(e){app.innerHTML='<div class="panel">Konten brauchen die veröffentlichte Seite (nicht die lokale Datei).</div>';return}
  try{me=await api('me')}catch(e){}
  if(me)return account(me);
- app.innerHTML=`<div class="panel"><h2>Anmelden</h2><form id="f"><input id="n" placeholder="Name" autocomplete="username" required><input id="p" type="password" placeholder="Passwort" autocomplete="current-password" required>
- <div class="err" id="e"></div><button class="primary">Anmelden</button>${reg?'<button type="button" id="r">Neues Konto erstellen</button>':'<p style="color:var(--dim)">Neue Registrierungen sind gerade ausgeschaltet.</p>'}</form></div>`;
- const go=async path=>{try{const d=await api(path,{method:'POST',body:{name:n.value.trim(),password:p.value}});setToken(d.token);back?location.href=back:show()}catch(x){e.textContent=x.message}};
- f.onsubmit=ev=>{ev.preventDefault();go('login')};if(reg)r.onclick=()=>go('register')}
+ if(!reg)mode='login';form(reg)}
+function form(reg){const R=mode=='reg';
+ app.innerHTML=`<div class="panel"><div class="bar" style="margin:0 0 8px;justify-content:flex-start"><button id="tl" class="${R?'':'on'}">Anmelden</button>${reg?`<button id="tr" class="${R?'on':''}">Konto erstellen</button>`:''}</div>
+ <h2>${R?'Kostenloses Konto erstellen':'Anmelden'}</h2>${R?'<p style="color:var(--dim);margin-top:0">Ohne E-Mail, in 10 Sekunden. Mit Konto zählen deine Rekorde in den Bestenlisten und du kannst Online-Schach spielen.</p>':''}
+ <form id="f"><input id="n" placeholder="${R?'Name wählen (3–16 Zeichen: Buchstaben, Zahlen, _ und -)':'Name'}" autocomplete="username" maxlength="16" required>
+ <input id="p" type="password" placeholder="${R?'Passwort (mindestens 6 Zeichen)':'Passwort'}" autocomplete="${R?'new-password':'current-password'}" required>${R?'<input id="p2" type="password" placeholder="Passwort wiederholen" autocomplete="new-password" required>':''}
+ <div class="err" id="e"></div><button class="primary">${R?'Konto erstellen':'Anmelden'}</button>
+ ${R?'':(reg?'':'<p style="color:var(--dim)">Neue Registrierungen sind gerade ausgeschaltet.</p>')}</form></div>`;
+ tl.onclick=()=>{mode='login';form(reg)};if(reg)tr.onclick=()=>{mode='reg';form(reg)};
+ f.onsubmit=async ev=>{ev.preventDefault();const name=n.value.trim();e.textContent='';
+  if(R){if(!/^[A-Za-z0-9_-]{3,16}$/.test(name))return e.textContent='Name: 3–16 Zeichen, nur Buchstaben, Zahlen, _ und -';if(p.value.length<6)return e.textContent='Das Passwort braucht mindestens 6 Zeichen';if(p.value!==p2.value)return e.textContent='Die Passwörter sind nicht gleich'}
+  try{const d=await api(R?'register':'login',{method:'POST',body:{name,password:p.value}});setToken(d.token);back?location.href=back:show()}catch(x){e.textContent=x.message}};
+ n.focus()}
 function account(me){
  const row=(g,t)=>`<tr><td>${t}</td><td><b>${me.r[g].elo}</b></td><td>${me.r[g].n}</td><td>${me.r[g].w} / ${me.r[g].d} / ${me.r[g].l}</td></tr>`;
  app.innerHTML=`<div class="panel"><h2>👤 ${esc(me.name)}${me.role=='admin'?' <small>(Admin)</small>':''}</h2>
