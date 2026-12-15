@@ -48,14 +48,14 @@ Der Ordner enthält alles für Fly.io: `server.mjs` (liefert die Seiten aus und 
 fly launch --no-deploy --copy-config      # Namen in fly.toml ggf. ändern, falls "8cgames" vergeben ist
 fly volumes create data --size 1 --region fra
 fly secrets set ADMIN_PASSWORD='dein-passwort'
-fly deploy
+fly deploy --ha=false
 ```
 
 Danach ist die Seite unter `https://<name>.fly.dev` erreichbar, der Admin-Bereich unter `/admin`.
 
 - Es darf nur **eine** Maschine laufen (ein Volume gehört zu genau einer Maschine): `fly scale count 1`.
 - Lokal testen: `ADMIN_PASSWORD=test node server.mjs`, dann `http://localhost:8080`. Die Daten landen im Ordner `data/`.
-- Sicherung: `fly ssh sftp get -r /data` oder Volume-Snapshots (`fly volumes snapshots list`).
+- Sicherung: Volume-Snapshots (`fly volumes list`, dann `fly volumes snapshots create <volume-id>`).
 - Mit Netlify funktioniert das Projekt weiterhin unverändert.
 
 **Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.
