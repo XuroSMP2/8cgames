@@ -6,7 +6,7 @@ let getStore;
 if(process.env.LOCAL_TEST){ // nur für lokale Tests: Speicher im Arbeitsspeicher
  const all={};getStore=({name})=>{const m=all[name]||(all[name]=new Map());return{
   async get(k){return m.has(k)?JSON.parse(m.get(k)):null},async setJSON(k,v){m.set(k,JSON.stringify(v))},
-  async delete(k){m.delete(k)},async list(){return{blobs:[...m.keys()].map(key=>({key}))}}}};
+  async delete(k){m.delete(k)},async list(o){return{blobs:[...m.keys()].filter(k=>!o?.prefix||k.startsWith(o.prefix)).map(key=>({key}))}}}};
 }else{({getStore}=await import('@netlify/blobs'))}
 const db=n=>getStore({name:n,consistency:'strong'});
 const get=(s,k)=>db(s).get(k,{type:'json'});
@@ -16,6 +16,7 @@ const fail=(s,m)=>{throw new HttpError(s,m)};
 const json=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json','cache-control':'no-store'}});
 
 const TYPES={chess:{time:600000},c4:{time:300000}};
+const LOW=new Set(['reaktion','schiebe','paare','labyrinth','mine0','mine1','mine2']),SC=/^[a-z0-9]{2,20}$/;
 const rating=()=>({elo:1200,n:0,w:0,l:0,d:0});
 const hash=(pw,salt)=>scryptSync(pw,salt,32).toString('hex');
 const same=(a,b)=>{const x=createHmac('sha256','k').update(String(a)).digest(),y=createHmac('sha256','k').update(String(b)).digest();return timingSafeEqual(x,y)};
@@ -63,7 +64,7 @@ async function finish(gm,result,reason,unrated){
   const dw=Math.round(k(rw)*(sw-ew)),dB=Math.round(k(rb)*((1-sw)-(1-ew)));
   gm.elo={w:dw,b:dB,wNew:rw.elo+dw,bNew:rb.elo+dB};
   for(const[r,d,s]of[[rw,dw,sw],[rb,dB,1-sw]]){r.elo+=d;r.n++;s==1?r.w++:s==0?r.l++:r.d++}}
- for(const u of[w,b])if(u){if(u.active?.[gm.g]==gm.id)delete u.active[gm.g];await users.setJSON(u.key,u)}
+ for(const u of[w,b])if(u){if(u.active?.[gm.g]==gm.id)delete u.active[gm.g];u.h=[{id:gm.id,g:gm.g,w:gm.w,b:gm.b,res:result,t:gm.ended},...(u.h||[])].slice(0,30);await users.setJSON(u.key,u)}
  await db('games').setJSON(gm.id,gm)}
 async function load(id){if(!/^[a-z0-9]{6,30}$/.test(id||''))fail(404,'Partie nicht gefunden');const gm=await get('games',id);if(!gm)fail(404,'Partie nicht gefunden');
  if(gm.status=='active'&&gm.clock[gm.turn]-(Date.now()-gm.clock.last)<=0){gm.clock[gm.turn]=0;await finish(gm,gm.turn=='w'?'0-1':'1-0','Zeit abgelaufen')}return gm}
@@ -98,8 +99,16 @@ async function route(req,p,m,body,url){const[a,b,c]=p;
  if(a=='leaderboard'&&m=='GET'){const g=url.searchParams.get('g');if(!TYPES[g])fail(400,'Unbekanntes Spiel');const all=await Promise.all((await db('users').list()).blobs.map(x=>get('users',x.key)));
   return{list:all.filter(u=>u&&!u.banned&&u.r?.[g]?.n>0).sort((x,y)=>y.r[g].elo-x.r[g].elo).slice(0,25).map(u=>({name:u.name,elo:u.r[g].elo,n:u.r[g].n,w:u.r[g].w,l:u.r[g].l,d:u.r[g].d}))}}
  if(a=='game'&&b&&!c&&m=='GET')return view(await load(b));
+ if(a=='scores'&&m=='GET'){const g=url.searchParams.get('g');
+  if(!g)return{games:[...new Set((await db('scores').list()).blobs.map(x=>x.key.split('/')[0]))]};
+  if(!SC.test(g))fail(400,'Unbekanntes Spiel');const low=LOW.has(g);
+  const all=await Promise.all((await db('scores').list({prefix:g+'/'})).blobs.map(x=>get('scores',x.key)));
+  return{low,list:all.filter(Boolean).sort((x,y)=>low?x.v-y.v:y.v-x.v).slice(0,25)}}
  const user=await auth(req);
  if(a=='me'&&m=='GET')return pub(user);
+ if(a=='history'&&m=='GET')return{list:user.h||[]};
+ if(a=='score'&&m=='POST'){const g=String(body.g||''),v=Math.round(+body.v);if(!SC.test(g)||!(v>0&&v<1e7))fail(400,'Ungültiger Wert');
+  const k=g+'/'+user.key,cur=await get('scores',k);if(!cur||(LOW.has(g)?v<cur.v:v>cur.v))await db('scores').setJSON(k,{name:user.name,v,t:Date.now()});return{ok:true}}
  if(a=='password'&&m=='POST'){if(!same(hash(String(body.old||''),user.salt),user.hash))fail(403,'Altes Passwort falsch');checkNew(user.name,body.new);const n=newUser(user.name,body.new);user.salt=n.salt;user.hash=n.hash;await db('users').setJSON(user.key,user);return{ok:true}}
  if(a=='queue'){const g=url.searchParams.get('g')||body.g;
   if(m=='DELETE'){const q=(await get('queue',g))||[];await db('queue').setJSON(g,q.filter(e=>e.name!=user.name));return{ok:true}}
@@ -107,6 +116,13 @@ async function route(req,p,m,body,url){const[a,b,c]=p;
  if(a=='game'&&b){const gm=await load(b);
   if(c=='move'&&m=='POST')return playMove(gm,user,body);
   if(c=='resign'&&m=='POST'){if(gm.status!='active')fail(409,'Die Partie ist beendet');const me=seat(gm,user);await finish(gm,me=='w'?'0-1':'1-0','Aufgegeben');return view(gm)}
+  if(c=='rematch'&&m=='POST'){if(gm.status!='done'||gm.result=='*')fail(409,'Revanche nicht möglich');const me=seat(gm,user);if(gm.next)return view(gm);
+   gm.rm={...gm.rm,[me]:true};
+   if(gm.rm.w&&gm.rm.b){const[w,b]=await Promise.all([get('users',gm.w.toLowerCase()),get('users',gm.b.toLowerCase())]);
+    if(!w||!b||w.banned||b.banned||w.active?.[gm.g]||b.active?.[gm.g]){gm.rm={};await db('games').setJSON(gm.id,gm);fail(409,'Revanche nicht möglich')}
+    const ng=createGame(gm.g,b,w);await db('games').setJSON(ng.id,ng);w.active={...w.active,[gm.g]:ng.id};b.active={...b.active,[gm.g]:ng.id};
+    await db('users').setJSON(w.key,w);await db('users').setJSON(b.key,b);gm.next=ng.id}
+   gm.ver++;await db('games').setJSON(gm.id,gm);return view(gm)}
   if(c=='draw'&&m=='POST'){if(gm.status!='active')fail(409,'Die Partie ist beendet');const me=seat(gm,user);
    if(body.action=='offer')gm.drawOffer=me;else if(body.action=='decline')gm.drawOffer=null;
    else if(body.action=='accept'&&gm.drawOffer&&gm.drawOffer!=me){await finish(gm,'1/2-1/2','Remis vereinbart');return view(gm)}else fail(400,'Kein Angebot vorhanden');
@@ -126,6 +142,8 @@ async function route(req,p,m,body,url){const[a,b,c]=p;
   if(b=='games'&&!c&&m=='GET'){const keys=(await db('games').list()).blobs.map(x=>x.key).sort().slice(-100).reverse();
    return{games:(await Promise.all(keys.map(k=>get('games',k)))).filter(Boolean).map(gm=>{const{pos,fen,board,...r}=gm;return r})}}
   if(b=='games'&&c&&p[3]=='abort'&&m=='POST'){const gm=await load(c);if(gm.status!='active')fail(409,'Die Partie ist beendet');await finish(gm,'*','Abgebrochen (Admin)',true);return{ok:true}}
+  if(b=='scores'&&!c&&m=='GET')return{games:[...new Set((await db('scores').list()).blobs.map(x=>x.key.split('/')[0]))]};
+  if(b=='scores'&&c&&p[3]&&m=='DELETE'){await db('scores').delete(c+'/'+p[3].toLowerCase());return{ok:true}}
   if(b=='settings'&&m=='POST'){const s=await settings();if(typeof body.registration=='boolean')s.registration=body.registration;await db('settings').setJSON('main',s);return s}}
  fail(404,'Nicht gefunden')}
 

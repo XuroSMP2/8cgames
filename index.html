@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0f1120"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>8cgames</title><meta name="description" content="50 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body>
 <h1 style="font-size:2.6rem;margin-top:24px">🎮 8cgames</h1><p class="hint">50 Spiele direkt im Browser, auch fürs Handy. Dazu Online-Schach mit Elo für Spieler mit Konto.</p>
-<div class="topbar"><a href="konto.html" id="acc">👤 Anmelden</a></div>
+<div class="topbar"><button id="theme"></button><a href="bestenliste.html">🏆 Bestenlisten</a><a href="konto.html" id="acc">👤 Anmelden</a></div>
 <input id="search" type="search" placeholder="🔍 Spiel suchen …" aria-label="Spiel suchen"><div class="filters" id="filters"></div>
 <div class="menu">
 <a class="big" href="online.html?g=chess" data-c="Online" style="background:linear-gradient(135deg,#6b4a2b,#2b2d4a)"><i>♟️</i><b>Online-Schach</b><span>Gegen echte Spieler, mit Elo-Wertung und Bestenliste</span></a>
@@ -16,6 +16,7 @@
 <a href="online.html?g=c4" data-c="Online"><i>🔴</i><b>Online Vier gewinnt</b><span>Online, mit Elo</span></a>
 <a href="viergewinnt.html" data-c="Brett"><i>🔴</i><b>Vier gewinnt</b><span>Gegen Computer oder Freund</span></a>
 </div>
+<details class="panel" style="max-width:560px"><summary><b>Neu in Version 2.0</b></summary><ul style="line-height:1.6"><li>Konten, Admin-Bereich und Online-Schach mit Elo</li><li>Globale Bestenlisten für alle Einzelspiele</li><li>Schach: Revanche und Partien nachspielen</li><li>Farbthemen und Installation als App aufs Handy</li></ul></details>
 <script src="js/common.js"></script><script src="js/auth.js"></script><script src="js/engine.js"></script>
 <script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script>
 <script>

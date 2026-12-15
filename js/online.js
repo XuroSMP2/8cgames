@@ -2,12 +2,12 @@ import * as R from '../shared/rules.mjs';
 const P=new URLSearchParams(location.search),G=P.get('g')=='c4'?'c4':'chess';
 const NAMES={chess:'♟️ Online-Schach',c4:'🔴 Online Vier gewinnt'};
 $('title').textContent=NAMES[G];document.title=NAMES[G]+' · 8cgames';
-const app=$('app');let timer,clockTimer,gm,me,color,sel=null,busy=false,recv=0,shownVer=-1;
+const app=$('app');let timer,clockTimer,gm,me,color,sel=null,busy=false,recv=0,shownVer=-1,ply=null,opened=false;
 const GLYPH={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'};
 const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const stop=()=>{clearInterval(timer);clearInterval(clockTimer)};
 
-async function start(){stop();gm=null;sel=null;
+async function start(){stop();gm=null;sel=null;ply=null;opened=false;
  const id=new URLSearchParams(location.search).get('id');
  try{me=await api('me')}catch(e){me=null;if(!e.status){app.innerHTML='<div class="panel">Online-Spiele laufen nur auf der veröffentlichten Seite, nicht aus einer lokalen Datei.</div>';return}}
  if(id)return watch(id);
@@ -36,7 +36,7 @@ async function watch(id){
  color=me?(gm.w==me.name?'w':gm.b==me.name?'b':null):null;shownVer=-1;
  app.innerHTML=`<div id="top"></div><div id="bd"></div><div id="bot"></div><div id="msg" class="panel" style="max-width:480px;text-align:center"></div><div class="bar" id="acts"></div><div class="moves" id="mv"></div>`;
  render();
- timer=setInterval(async()=>{if(busy||document.hidden&&gm.status!='active')return;try{const n=await api('game/'+id);if(!busy){const grew=n.moves.length>gm.moves.length;gm=n;recv=Date.now();if(grew)sfx('move');render()}}catch(e){}},1000);
+ timer=setInterval(async()=>{if(busy||document.hidden&&gm.status!='active')return;try{const n=await api('game/'+id);if(!busy){const grew=n.moves.length>gm.moves.length;gm=n;recv=Date.now();if(grew)sfx('move');render();if(gm.status=='done'&&(!color||gm.next)){clearInterval(timer);clearInterval(clockTimer)}}}catch(e){}},1000);
  clockTimer=setInterval(clocks,250)}
 
 const pl=(c)=>({name:c=='w'?gm.w:gm.b,elo:c=='w'?gm.wElo:gm.bElo});
@@ -65,15 +65,23 @@ function render(){
   if(gm.drawOffer&&gm.drawOffer!=color){B('Remis annehmen',()=>act('draw',{action:'accept'}),'primary');B('Ablehnen',()=>act('draw',{action:'decline'}))}
   else if(gm.drawOffer==color)B('Angebot zurückziehen',()=>act('draw',{action:'decline'}));else B('Remis anbieten',()=>act('draw',{action:'offer'}));
   B('🏳️ Aufgeben',()=>{if(confirm('Wirklich aufgeben?'))act('resign',{})})}
- if(gm.status=='done'){B('Neue Partie',()=>{history.pushState(null,'',`?g=${G}`);start()},'primary')}
+ if(gm.status=='done'){
+  if(G=='chess'&&gm.moves.length){const n=gm.moves.length,cur=ply??n,go=v=>()=>{ply=v>=n?null:Math.max(0,v);render()};
+   B('⏮',go(0));B('◀',go(cur-1));B('▶',go(cur+1));B('⏭',go(n))}
+  if(color&&gm.result!='*'){const other=color=='w'?'b':'w';
+   if(gm.next){if(!opened){opened=true;setTimeout(()=>open(gm.next),600)}B('Revanche startet …',()=>{},'primary')}
+   else if(gm.rm?.[color])B('Revanche angeboten …',()=>{},'primary');
+   else B(gm.rm?.[other]?'Revanche annehmen':'🔁 Revanche',()=>act('rematch',{}),'primary')}
+  B('Neue Partie',()=>{history.pushState(null,'',`?g=${G}`);start()})}
  if(G=='chess'){let t='';for(let i=0;i<gm.moves.length;i+=2)t+=`${i/2+1}. ${gm.moves[i].slice(0,2)}–${gm.moves[i].slice(2)} ${gm.moves[i+1]?gm.moves[i+1].slice(0,2)+'–'+gm.moves[i+1].slice(2):''}  `;$('mv').textContent=t}else $('mv').textContent='';
  shownVer=gm.ver;clocks()}
 async function act(what,body){busy=true;try{gm=await api(`game/${gm.id}/${what}`,{method:'POST',body});recv=Date.now()}catch(e){alert(e.message)}busy=false;sel=null;render()}
 
 // ---- Schach ----
+function posAt(n){let s=R.parse(R.START);for(let i=0;i<n;i++){const u=gm.moves[i];s=R.apply(s,R.legal(s).find(m=>R.uci(m)==u))}return s}
 function drawChess(bottom){
- const s=R.parse(gm.fen),flip=bottom=='b',mine=gm.status=='active'&&color==gm.turn,lg=mine?R.legal(s):[],targets=sel!==null?lg.filter(m=>m.from==sel):[];
- const last=gm.moves.at(-1),lf=last?R.sq(last.slice(0,2)):-1,lt=last?R.sq(last.slice(2,4)):-1,chk=gm.status=='active'&&R.inCheck(s)?s.b.indexOf(s.t=='w'?'K':'k'):-1;
+ const n=gm.status=='done'&&ply!==null?ply:gm.moves.length,s=n==gm.moves.length?R.parse(gm.fen):posAt(n),flip=bottom=='b',mine=gm.status=='active'&&color==gm.turn,lg=mine?R.legal(s):[],targets=sel!==null?lg.filter(m=>m.from==sel):[];
+ const last=gm.moves[n-1],lf=last?R.sq(last.slice(0,2)):-1,lt=last?R.sq(last.slice(2,4)):-1,chk=R.inCheck(s)?s.b.indexOf(s.t=='w'?'K':'k'):-1;
  const bd=document.createElement('div');bd.className='board';
  for(let k=0;k<64;k++){const i=flip?63-k:k,d=document.createElement('div');d.className='sq '+(((i>>3)+(i&7))%2?'dk':'lt');
   if(i==lf||i==lt)d.classList.add('last');if(i==sel)d.classList.add('sel');if(i==chk)d.classList.add('chk');

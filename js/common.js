@@ -13,7 +13,7 @@ if(mute){const show=()=>mute.textContent=muted?'🔇':'🔊';show();mute.onclick
 // Buttons behalten keinen Fokus, damit die Leertaste sie nicht erneut auslöst
 addEventListener('click',e=>{const b=e.target.closest('button,select');if(b&&b.tagName=='BUTTON')b.blur()});
 function stat(list){const h=list.map(([k,v])=>`<span class="chip">${k}<b>${v}</b></span>`).join('');const el=$('info');if(el.innerHTML!=h)el.innerHTML=h}
-function best(key,val,low){let b=store.get(key,null);if(val!==undefined&&(b===null||(low?val<b:val>b))){b=val;store.set(key,b)}return b===null?(low?'–':0):b}
+function best(key,val,low){let b=store.get(key,null);if(val!==undefined&&(b===null||(low?val<b:val>b))){b=val;store.set(key,b);queueScore(key,val)}return b===null?(low?'–':0):b}
 function overlay(title,text,label,fn){let o=document.querySelector('.overlay');if(!o){o=document.createElement('div');o.className='overlay';document.querySelector('.stage').appendChild(o)}
  o.innerHTML=`<h2>${title}</h2><p>${text}</p>`;const b=document.createElement('button');b.className='primary';b.textContent=label;b.onclick=()=>{o.hidden=true;fn&&fn()};o.appendChild(b);o.hidden=false}
 const hide=()=>{const o=document.querySelector('.overlay');if(o)o.hidden=true};
@@ -26,3 +26,16 @@ function swipe(el,fn){let s;el.addEventListener('pointerdown',e=>s=[e.clientX,e.
  addEventListener('pointerup',e=>{if(!s)return;const x=e.clientX-s[0],y=e.clientY-s[1];s=null;if(Math.max(Math.abs(x),Math.abs(y))>24)fn(Math.abs(x)>Math.abs(y)?(x<0?'L':'R'):(y<0?'U':'D'))})}
 // Feste 60 Schritte pro Sekunde, unabhängig von der Bildschirmfrequenz
 function run(update,draw){let last=performance.now(),acc=0;(function f(t){acc+=Math.min(100,t-last);last=t;while(acc>=1000/60){update();acc-=1000/60}draw();requestAnimationFrame(f)})(last)}
+
+// Angemeldete Spieler schicken Rekorde an die globale Bestenliste (verzögert, damit nicht jeder Punkt einzeln gesendet wird)
+const pendingScores={};let scoreTimer;
+function queueScore(k,v){if(!(v>0))return;let t=null;try{t=localStorage.getItem('8c_token')}catch(e){}if(!t)return;pendingScores[k]=v;clearTimeout(scoreTimer);scoreTimer=setTimeout(flushScores,4000)}
+function flushScores(){let t;try{t=localStorage.getItem('8c_token')}catch(e){return}if(!t)return;
+ for(const k in pendingScores){fetch('/api/score',{method:'POST',keepalive:true,headers:{'content-type':'application/json',authorization:'Bearer '+t},body:JSON.stringify({g:k,v:pendingScores[k]})}).catch(()=>{});delete pendingScores[k]}}
+addEventListener('pagehide',flushScores);document.addEventListener('visibilitychange',()=>{if(document.hidden)flushScores()});
+// Farbthemen
+const THEMES=[['Mitternacht',{}],['Wald',{'--bg':'#0c1a14','--card':'#14291f','--line':'#244a37','--accent':'#6ee79a','--glow':'#1f5a3d'}],['Abendrot',{'--bg':'#1c0f1a','--card':'#2c1626','--line':'#55284a','--accent':'#ff8fb0','--glow':'#5a2450'}],['Ozean',{'--bg':'#0a1624','--card':'#112338','--line':'#1f4166','--accent':'#5ac8fa','--glow':'#1b4a78'}]];
+function applyTheme(i){const r=document.documentElement.style,t=THEMES[i]||THEMES[0];for(const k of['--bg','--card','--line','--accent','--glow'])r.removeProperty(k);for(const k in t[1])r.setProperty(k,t[1][k])}
+applyTheme(store.get('theme',0));
+const themeBtn=$('theme');if(themeBtn){const lab=()=>themeBtn.textContent='🎨 '+THEMES[store.get('theme',0)][0];lab();themeBtn.onclick=()=>{const n=(store.get('theme',0)+1)%THEMES.length;store.set('theme',n);applyTheme(n);lab()}}
+if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});

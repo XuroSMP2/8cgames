@@ -16,5 +16,7 @@ function account(me){
  <div class="panel"><h3>Passwort ändern</h3><form id="pw"><input id="o" type="password" placeholder="Altes Passwort" autocomplete="current-password"><input id="nw" type="password" placeholder="Neues Passwort (min. 6 Zeichen)" autocomplete="new-password"><div id="m" class="err"></div><button>Ändern</button></form>
  <button id="out">Abmelden</button></div>`;
  pw.onsubmit=async ev=>{ev.preventDefault();try{await api('password',{method:'POST',body:{old:o.value,new:nw.value}});m.className='ok';m.textContent='Passwort geändert';o.value=nw.value=''}catch(x){m.className='err';m.textContent=x.message}};
- out.onclick=()=>{setToken(null);show()}}
+ out.onclick=()=>{setToken(null);show()};history_()}
+async function history_(){try{const{list}=await api('history'),me=(await api('me')).name;if(!list.length)return;const d=document.createElement('div');d.className='panel';
+ d.innerHTML='<h3>Letzte Partien</h3><table>'+list.slice(0,15).map(h=>{const mine=h.w==me?'w':'b',opp=mine=='w'?h.b:h.w,r=h.res=='*'?'abgebrochen':h.res=='1/2-1/2'?'Remis':(h.res=='1-0')==(mine=='w')?'Sieg':'Niederlage';return`<tr><td>${h.g=='chess'?'♟️':'🔴'}</td><td>gegen ${esc(opp)}</td><td>${r}</td><td><a href="online.html?g=${h.g}&id=${h.id}">ansehen</a></td></tr>`}).join('')+'</table>';app.appendChild(d)}catch(e){}}
 show();

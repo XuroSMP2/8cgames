@@ -33,6 +33,11 @@ Online-Schach und Online-Vier-gewinnt (mit Elo, Uhr, Remis, Aufgeben, Bestenlist
 | `ADMIN_USER` | nein | Name des Admins (Standard: `admin`) |
 | `AUTH_SECRET` | nein | Schlüssel für Anmelde-Tokens (sonst automatisch erzeugt) |
 
+Zusätzlich:
+- **Globale Bestenlisten** (`bestenliste.html`): angemeldete Spieler werden mit ihren Rekorden automatisch eingetragen. Admins können Einträge löschen.
+- **Schach:** Revanche mit getauschten Farben, fertige Partien nachspielen, Partie-Verlauf im Konto.
+- **App:** Die Seite lässt sich auf dem Handy installieren (`manifest.webmanifest`, `sw.js`). Dazu vier Farbthemen.
+
 Danach unter `/admin` mit diesem Konto anmelden: Konten anlegen, sperren, löschen, Passwörter und Elo ändern, Partien abbrechen, Registrierung ein- und ausschalten.
 
 **Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.
