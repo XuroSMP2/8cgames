@@ -1,31 +1,34 @@
-# Fly.io-Konfiguration. Den Namen "app" unten auf einen freien Namen ändern (oder `fly launch --copy-config` fragt danach).
-app = "8cgames"
-primary_region = "fra"
+# fly.toml app configuration file generated for 8cgames on 2026-12-15T07:52:56Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = '8cgames'
+primary_region = 'iad'
 
 [build]
-
 [env]
-  PORT = "8080"
-  STORAGE_DIR = "/data"
+  PORT = '8080'
+  STORAGE_DIR = '/data'
 
-[mounts]
-  source = "data"
-  destination = "/data"
+[[mounts]]
+  source = 'data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "off"
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
   [[http_service.checks]]
-    interval = "30s"
-    timeout = "5s"
-    grace_period = "10s"
-    method = "GET"
-    path = "/healthz"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/healthz'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "256mb"
+  size = 'shared-cpu-1x'
+  memory = '256mb'
