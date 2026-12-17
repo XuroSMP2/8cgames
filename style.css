@@ -161,3 +161,39 @@ body{background:radial-gradient(900px 520px at 50% -160px,var(--glow),transparen
 .spark{position:absolute;width:var(--s,14px);height:var(--s,14px);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;filter:drop-shadow(0 0 4px #fff);animation:twinkle var(--t,5s) ease-in-out var(--d,0s) infinite}
 @keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}85%{opacity:.9;transform:scale(1) rotate(45deg)}}
 @media (prefers-reduced-motion:reduce){.storm::before,.spark{animation:none}.spark{opacity:.35}}
+
+/* ---------- Marmor-Design (heller Quarz mit Gold, Standard-Theme) ---------- */
+html.marble body{background:radial-gradient(900px 480px at 50% -140px,#fff,transparent 70%),url(marble.svg) center/cover no-repeat,#f4eeee;background-attachment:fixed;color:var(--text)}
+.marble ::selection{background:#e8cf8f;color:#3b2f36}
+.marble button,.marble select{background:#fff;color:var(--text);border:1px solid var(--line);box-shadow:0 2px 8px -4px #7a5a1a66}
+.marble button:hover{background:#fbf3df}
+.marble button.primary,.marble .filters button.on{background:linear-gradient(135deg,#e7c76a,#b98a2c);color:#2d2210;border-color:#a67a22;box-shadow:0 8px 20px -10px #b98a2c}
+.marble .chip,.marble .topbar a,.marble .topbar button{background:#ffffffd9;color:var(--text);box-shadow:0 2px 10px -6px #7a5a1a88}
+.marble header h1{background:linear-gradient(90deg,#3b2f36 30%,#b98a2c);-webkit-background-clip:text;background-clip:text}
+.marble .menu a{color:var(--text);background:linear-gradient(165deg,#fff,#fbf4f1);box-shadow:0 14px 30px -18px #6b4a1a99,0 0 0 1px #fff inset}
+.marble .menu a.big{background:linear-gradient(135deg,#fff,#f6e6df)}
+.marble .menu a.big span{color:var(--dim)}
+.marble .menu i,.marble .menu a.big i{background:linear-gradient(145deg,#fff,#f3e3b8);box-shadow:inset 0 0 0 1px #d9bd77}
+.marble .epic .menu a::after,.marble.epic .menu a::after,.marble .menu a::after{background:conic-gradient(from var(--a),#d9b45a,#fff2c7 25%,#b98a2c 45%,#f0d58a 65%,#9a6f1f 85%,#d9b45a)}
+.marble .menu a,.marble.epic .menu a{box-shadow:0 14px 30px -18px #6b4a1a99}
+.marble .menu a:hover,.marble .menu a:focus-visible{box-shadow:0 18px 36px -14px #b98a2c}
+.marble .menu em{background:#b98a2c1f;color:#8a6215}
+.marble .bolt{display:none}
+.marble .spark{background:#d4a63a;filter:drop-shadow(0 0 3px #fff)}
+.marble .storm::before{background:linear-gradient(115deg,transparent 40%,#ffffffaa 50%,transparent 60%) 100% 0/300% 100%}
+.marble .hero::before{background:repeating-conic-gradient(from 0deg,#d4a63a2e 0 4deg,transparent 4deg 14deg)}
+.marble .hero .word{background:linear-gradient(180deg,#e9c76d 10%,#b98a2c 60%,#8a6215);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 #fff)}
+.marble .hero .word span{-webkit-text-fill-color:#6b4a1a}
+.marble .hero .logo{filter:drop-shadow(0 8px 18px #b98a2c88)}
+.marble #search,.marble input,.marble textarea{background:#fff;color:var(--text);border-color:var(--line)}
+.marble .overlay{color:#fff}
+.marble .overlay p{color:#c9cde8}
+.marble .overlay button{background:#2c3360;color:#fff;border-color:transparent}
+.marble .overlay button.primary{background:linear-gradient(135deg,#e7c76a,#b98a2c);color:#2d2210}
+.marble .panel,.marble .player{background:#fffffff0;color:var(--text);border-color:var(--line)}
+.marble .player.turn{border-color:#b98a2c}
+.marble table,.marble th,.marble td{color:var(--text);border-color:var(--line)}
+.marble a{color:#8a6215}
+.marble .foot,.marble .foot a{color:var(--dim)}
+.menu a.big[href*="online"]{background:linear-gradient(135deg,#6b4a2b,#2b2d4a)}
+.marble .menu a.big[href*="online"]{background:linear-gradient(135deg,#fff,#f1e4d6)}
