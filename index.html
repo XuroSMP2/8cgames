@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0f1120"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8cgames – 50 Spiele im Browser</title><meta property="og:title" content="8cgames"><meta property="og:description" content="50 Browser-Spiele und Online-Schach mit Elo"><meta name="description" content="50 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body>
+<title>8cgames – 50 Spiele im Browser</title><meta property="og:title" content="8cgames"><meta property="og:description" content="50 Browser-Spiele und Online-Schach mit Elo"><meta name="description" content="50 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body class="epic">
 <div class="hero"><img class="logo" src="logo.svg" alt="" width="92" height="92"><h1 class="word">8<span>c</span>games</h1><p class="hint">50 Spiele direkt im Browser, auch fürs Handy. Dazu Online-Schach mit Elo für Spieler mit Konto.</p></div>
 <div class="topbar"><button id="theme"></button><a href="bestenliste.html">🏆 Bestenlisten</a><a href="konto.html" id="acc">👤 Anmelden</a></div>
 <input id="search" type="search" placeholder="🔍 Spiel suchen …" aria-label="Spiel suchen"><div class="filters" id="filters"></div>
@@ -16,7 +16,7 @@
 <a href="online.html?g=c4" data-c="Online"><i>🔴</i><b>Online Vier gewinnt</b><span>Online, mit Elo</span></a>
 <a href="viergewinnt.html" data-c="Brett"><i>🔴</i><b>Vier gewinnt</b><span>Gegen Computer oder Freund</span></a>
 </div>
-<details class="panel" style="max-width:560px"><summary><b>Neu in Version 2.1</b></summary><ul style="line-height:1.6"><li>Konten, Admin-Bereich und Online-Schach mit Elo</li><li>Globale Bestenlisten für alle Einzelspiele</li><li>Schach: Revanche und Partien nachspielen</li><li>Farbthemen und Installation als App aufs Handy</li><li>Neues Logo und überarbeitetes Design</li></ul></details>
+<details class="panel" style="max-width:560px"><summary><b>Neu in Version 2.2</b></summary><ul style="line-height:1.6"><li>Konten, Admin-Bereich und Online-Schach mit Elo</li><li>Globale Bestenlisten für alle Einzelspiele</li><li>Schach: Revanche und Partien nachspielen</li><li>Farbthemen und Installation als App aufs Handy</li><li>Neues Logo und Götter-Design mit Blitzen und Leuchtrahmen</li></ul></details>
 <script src="js/common.js"></script><script src="js/auth.js"></script><script src="js/engine.js"></script>
 <script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script>
 <script>
@@ -29,5 +29,5 @@ const filter=()=>{const q=$('search').value.trim().toLowerCase();for(const a of 
 for(const c of['Alle','Online','Action','Brett','Rätsel','Tempo','Glück']){const b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';b.onclick=()=>{cat=c;for(const x of $('filters').children)x.classList.toggle('on',x==b);filter()};$('filters').appendChild(b)}
 $('search').oninput=filter;
 </script>
-<p class="foot">8cgames · Version 2.1 · <a href="bestenliste.html">Bestenlisten</a> · <a href="konto.html">Konto</a></p>
+<p class="foot">8cgames · Version 2.2 · <a href="bestenliste.html">Bestenlisten</a> · <a href="konto.html">Konto</a></p>
 </body></html>

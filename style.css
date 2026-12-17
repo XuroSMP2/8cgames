@@ -115,3 +115,41 @@ canvas{box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .topbar{flex-wrap:wrap;justify-content:center;gap:8px}
 .topbar a,.topbar button{white-space:nowrap}
 @media (max-width:420px){.topbar a,.topbar button{padding:6px 11px;font-size:.85rem}}
+
+/* ---------- Götter-Design 2.2: Blitze, Leuchtrahmen, Strahlen ---------- */
+@property --a{syntax:'<angle>';initial-value:0deg;inherits:false}
+:root{--gold:#ffd54a;--teal:#2ad1c9}
+.epic>*:not(.storm){position:relative;z-index:1}
+.storm{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bolt{position:absolute;opacity:0;overflow:visible;filter:drop-shadow(0 0 7px var(--gold)) drop-shadow(0 0 18px #ffb300aa);animation:strike var(--dur,8s) linear infinite}
+.bolt path{fill:none;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.bolt .g{stroke:var(--gold);stroke-width:7}
+.bolt .w{stroke:#fff;stroke-width:2.6}
+@keyframes strike{0%,86%{opacity:0}87%{opacity:1}88%{opacity:.15}89%{opacity:1}91%{opacity:.55}93%{opacity:.9}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bolt{animation:none;opacity:.22}}
+/* Strahlenkranz und Leuchten hinter dem Logo */
+.hero{position:relative}
+.hero::before{content:"";position:absolute;left:50%;top:-120px;width:420px;height:420px;margin-left:-210px;z-index:-1;pointer-events:none;
+ background:repeating-conic-gradient(from 0deg,#ffd54a30 0 5deg,transparent 5deg 15deg);
+ -webkit-mask:radial-gradient(circle,#000 0,transparent 66%);mask:radial-gradient(circle,#000 0,transparent 66%);animation:rays 60s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.hero .logo{filter:drop-shadow(0 0 22px #ffd54a99) drop-shadow(0 14px 26px color-mix(in srgb,var(--accent) 55%,transparent))}
+.hero .word{background:linear-gradient(180deg,#fff 15%,#fff0b8 55%,var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px #ffd54a55)}
+.hero .word span{-webkit-text-fill-color:var(--accent)}
+/* Leuchtender, kreisender Rahmen um alle Karten */
+.epic .menu a::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--a),var(--teal),#3a7bd5 25%,var(--gold) 45%,var(--teal) 65%,#14566a 85%,var(--teal));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ animation:spin 7s linear infinite;opacity:.55;transition:opacity .2s}
+@keyframes spin{to{--a:360deg}}
+.epic .menu a{border-color:transparent;box-shadow:0 0 0 1px #ffffff10,0 14px 34px -16px #000c,0 0 26px -12px var(--teal)}
+.epic .menu a.big::after{opacity:1}
+.epic .menu a:hover::after,.epic .menu a:focus-visible::after{opacity:1;animation-duration:2.2s}
+.epic .menu a:hover,.epic .menu a:focus-visible{box-shadow:0 0 0 1px #ffffff18,0 20px 40px -14px #000,0 0 34px -4px var(--teal),0 0 60px -20px var(--gold)}
+.epic .menu i{background:radial-gradient(circle at 30% 20%,#ffffff2e,transparent 65%),color-mix(in srgb,var(--accent) 18%,var(--card))}
+.epic .filters button.on{box-shadow:0 0 16px -2px var(--accent)}
+.epic .topbar a:hover,.epic .topbar button:hover,.epic #search:focus{box-shadow:0 0 18px -4px var(--teal)}
+.epic #search:focus{border-color:var(--teal)}
+.epic .panel{border-color:color-mix(in srgb,var(--teal) 35%,var(--line));box-shadow:var(--shadow),0 0 30px -16px var(--teal)}
+@media (prefers-reduced-motion:reduce){.hero::before,.epic .menu a::after{animation:none}}
+@media (max-width:520px){.hero::before{width:320px;height:320px;margin-left:-160px;top:-90px}}

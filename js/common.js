@@ -39,3 +39,19 @@ function applyTheme(i){const r=document.documentElement.style,t=THEMES[i]||THEME
 applyTheme(store.get('theme',0));
 const themeBtn=$('theme');if(themeBtn){const lab=()=>themeBtn.textContent='🎨 '+THEMES[store.get('theme',0)][0];lab();themeBtn.onclick=()=>{const n=(store.get('theme',0)+1)%THEMES.length;store.set('theme',n);applyTheme(n);lab()}}
 if('serviceWorker' in navigator&&(location.protocol=='https:'||location.hostname=='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+// ---------- Blitze im Hintergrund (nur Seiten mit <body class="epic">) ----------
+function buildStorm(){
+ const NS='http://www.w3.org/2000/svg',wrap=document.createElement('div');wrap.className='storm';wrap.setAttribute('aria-hidden','true');
+ const r=(a,b)=>a+Math.random()*(b-a);
+ const path=()=>{let x=60,y=0,d=`M${x} 0`,branch='';while(y<600){y+=r(28,62);x=Math.max(12,Math.min(108,x+r(-30,30)));d+=`L${x.toFixed(1)} ${y.toFixed(1)}`;
+   if(Math.random()<.22){let bx=x,by=y,k=`M${bx.toFixed(1)} ${by.toFixed(1)}`;for(let i=0;i<3;i++){bx=Math.max(4,Math.min(116,bx+r(-26,26)));by+=r(18,36);k+=`L${bx.toFixed(1)} ${by.toFixed(1)}`}branch+=k}}
+  return d+branch};
+ const n=innerWidth<600?4:8;
+ for(let i=0;i<n;i++){const s=document.createElementNS(NS,'svg');s.setAttribute('class','bolt');s.setAttribute('viewBox','0 0 120 600');s.setAttribute('preserveAspectRatio','none');
+  const left=i%2==0,small=innerWidth<600,off=r(-2,small?3:16);s.style.cssText=`${left?'left':'right'}:${off}%;top:${r(-4,40)}vh;height:${r(34,62)}vh;width:${small?r(36,56):r(60,100)}px;--dur:${r(5,11).toFixed(1)}s;animation-delay:${(-r(0,9)).toFixed(1)}s`;
+  const g=document.createElementNS(NS,'path'),w=document.createElementNS(NS,'path');g.setAttribute('class','g');w.setAttribute('class','w');
+  const draw=()=>{const d=path();g.setAttribute('d',d);w.setAttribute('d',d)};draw();s.addEventListener('animationiteration',draw);
+  s.append(g,w);wrap.appendChild(s)}
+ document.body.prepend(wrap)}
+if(document.body&&document.body.classList.contains('epic'))buildStorm();
