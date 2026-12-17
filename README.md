@@ -1,6 +1,6 @@
 # 8cgames
 
-50 Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am PC und am Handy.
+59 Browser-Spiele in reinem HTML/JavaScript, ohne Abhängigkeiten. Läuft am PC und am Handy.
 
 **Starten:** `index.html` im Browser öffnen.
 

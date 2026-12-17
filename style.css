@@ -210,3 +210,5 @@ html.marble body::before{background:radial-gradient(900px 480px at 50% -140px,#f
 .spark{filter:none!important}
 .menu a{will-change:auto}
 .overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.menu .sec{grid-column:1/-1;text-align:left;margin:14px 4px -2px;font-size:1.15rem;letter-spacing:-.01em}
+.marble .menu .sec{color:#8a6215}

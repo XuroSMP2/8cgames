@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="de"><head><meta charset="utf-8"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0f1120"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8cgames – 50 Spiele im Browser</title><meta property="og:title" content="8cgames"><meta property="og:description" content="50 Browser-Spiele und Online-Schach mit Elo"><meta name="description" content="50 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body class="epic">
-<div class="hero"><img class="logo" src="logo.svg" alt="" width="92" height="92"><h1 class="word">8<span>c</span>games</h1><p class="hint">50 Spiele direkt im Browser, auch fürs Handy. Dazu Online-Schach mit Elo für Spieler mit Konto.</p></div>
+<title>8cgames – 59 Spiele im Browser</title><meta property="og:title" content="8cgames"><meta property="og:description" content="59 Browser-Spiele und Online-Schach mit Elo"><meta name="description" content="59 Browser-Spiele ohne Installation, auch fürs Handy."><link rel="stylesheet" href="style.css"></head><body class="epic">
+<div class="hero"><img class="logo" src="logo.svg" alt="" width="92" height="92"><h1 class="word">8<span>c</span>games</h1><p class="hint">59 Spiele direkt im Browser, auch fürs Handy. Dazu Online-Schach mit Elo für Spieler mit Konto.</p></div>
 <div class="topbar"><button id="theme"></button><a href="bestenliste.html">🏆 Bestenlisten</a><a href="konto.html" id="acc">👤 Anmelden</a></div>
 <input id="search" type="search" placeholder="🔍 Spiel suchen …" aria-label="Spiel suchen"><div class="filters" id="filters"></div>
 <div class="menu">
 <a class="big" href="online.html?g=chess" data-c="Online"><i>♟️</i><b>Online-Schach</b><span>Gegen echte Spieler, mit Elo-Wertung und Bestenliste</span></a>
+<a class="big" href="schach-bot.html" data-c="Brett"><i>🤖</i><b>Schach gegen Bot</b><span>4 Stufen, von Anfänger bis Meister</span></a>
 <a class="big" href="klotzwelt.html" data-c="Action"><i>⛏️</i><b>Klotzwelt</b><span>3D-Welt erkunden, abbauen, bauen und speichern</span></a>
 <a href="schlange.html" data-c="Action" data-k="schlange" data-l="Rekord"><i>🐍</i><b>Schlange</b><span>Fressen und wachsen</span></a>
 <a href="blockfall.html" data-c="Rätsel" data-k="blockfall" data-l="Rekord"><i>🧱</i><b>Blockfall</b><span>Fallende Steine stapeln</span></a>
@@ -18,14 +19,17 @@
 </div>
 <details class="panel" style="max-width:560px"><summary><b>Neu in Version 2.2</b></summary><ul style="line-height:1.6"><li>Konten, Admin-Bereich und Online-Schach mit Elo</li><li>Globale Bestenlisten für alle Einzelspiele</li><li>Schach: Revanche und Partien nachspielen</li><li>Farbthemen und Installation als App aufs Handy</li><li>Neues Logo und Götter-Design mit Blitzen und Leuchtrahmen</li></ul></details>
 <script src="js/common.js"></script><script src="js/auth.js"></script><script src="js/engine.js"></script>
-<script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script>
+<script src="js/spiele/brett.js"></script><script src="js/spiele/raetsel.js"></script><script src="js/spiele/tempo.js"></script><script src="js/spiele/action.js"></script><script src="js/spiele/beliebt.js"></script>
 <script>
 const menu=document.querySelector('.menu');
 for(const g of Object.values(GAMES))menu.insertAdjacentHTML('beforeend',`<a href="spiel.html?s=${g.id}" data-c="${g.cat}" data-k="${g.id}" data-l="${g.low?'Bestwert':'Rekord'}"><i>${g.icon}</i><b>${g.name}</b><span>${g.cat}</span></a>`);
 document.querySelectorAll('[data-k]').forEach(a=>{const v=store.get(a.dataset.k,null);if(v!==null)a.insertAdjacentHTML('beforeend',`<em>🏆 ${a.dataset.l}: ${+v}</em>`)});
+const POPL=['online.html?g=chess','schach-bot.html','klotzwelt.html','schlange.html','blockfall.html','spiel.html?s=punktefresser','2048.html','minenfeld.html','spiel.html?s=flatter','spiel.html?s=aergere','spiel.html?s=rennen','spiel.html?s=muehle','spiel.html?s=dame','spiel.html?s=sudoku','spiel.html?s=solitaer','viergewinnt.html','spiel.html?s=huerden','paddelduell.html','mauerbrecher.html','spiel.html?s=schleuder','spiel.html?s=klicker','spiel.html?s=farbkarten'];
+{const mk=t=>{const e=document.createElement('h2');e.className='sec';e.textContent=t;return e};const all=[...menu.children],pop=POPL.map(p=>all.find(a=>a.getAttribute('href')==p)).filter(Boolean);
+ menu.prepend(mk('⭐ Beliebt'));const first=menu.firstChild;let at=first;for(const a of pop){at.after(a);at=a}at.after(mk('Alle Spiele'))}
 accountChip($('acc')).catch(()=>{});
 let cat='Alle';
-const filter=()=>{const q=$('search').value.trim().toLowerCase();for(const a of menu.children)a.hidden=!((cat=='Alle'||a.dataset.c==cat)&&a.textContent.toLowerCase().includes(q))};
+const filter=()=>{const q=$('search').value.trim().toLowerCase();for(const a of menu.children)a.hidden=a.classList.contains('sec')?!(cat=='Alle'&&!q):!((cat=='Alle'||a.dataset.c==cat)&&a.textContent.toLowerCase().includes(q))};
 for(const c of['Alle','Online','Action','Brett','Rätsel','Tempo','Glück']){const b=document.createElement('button');b.textContent=c;if(c==cat)b.className='on';b.onclick=()=>{cat=c;for(const x of $('filters').children)x.classList.toggle('on',x==b);filter()};$('filters').appendChild(b)}
 $('search').oninput=filter;
 </script>

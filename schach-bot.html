@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0f1120">
+<title>Schach gegen den Bot · 8cgames</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a href="index.html">← Alle Spiele</a><h1>♟️ Schach gegen Bot</h1><button id="mute" aria-label="Ton an oder aus"></button></header>
+<div class="bar"><label>Stufe&nbsp;<select id="lvl"><option value="1">1 · Anfänger</option><option value="2" selected>2 · Fortgeschritten</option><option value="3">3 · Stark</option><option value="4">4 · Meister</option></select></label>
+<label>Farbe&nbsp;<select id="side"><option value="w">Weiß</option><option value="b">Schwarz</option><option value="r">Zufall</option></select></label>
+<button class="primary" id="new">Neue Partie</button><button id="undo">↶ Zug zurück</button></div>
+<div id="info"></div><p class="hint" id="msg"></p><div id="bd"></div><div class="bar" id="acts"></div>
+<script src="js/common.js"></script><script type="module" src="js/schachbot.js"></script></body></html>
