@@ -47,12 +47,12 @@ function buildStorm(){
  const path=()=>{let x=60,y=0,d=`M${x} 0`,branch='';while(y<600){y+=r(28,62);x=Math.max(12,Math.min(108,x+r(-30,30)));d+=`L${x.toFixed(1)} ${y.toFixed(1)}`;
    if(Math.random()<.22){let bx=x,by=y,k=`M${bx.toFixed(1)} ${by.toFixed(1)}`;for(let i=0;i<3;i++){bx=Math.max(4,Math.min(116,bx+r(-26,26)));by+=r(18,36);k+=`L${bx.toFixed(1)} ${by.toFixed(1)}`}branch+=k}}
   return d+branch};
- const n=innerWidth<600?4:8;
+ const n=innerWidth<600?2:4;
  for(let i=0;i<n;i++){const s=document.createElementNS(NS,'svg');s.setAttribute('class','bolt');s.setAttribute('viewBox','0 0 120 600');s.setAttribute('preserveAspectRatio','none');
   const left=i%2==0,small=innerWidth<600,off=r(-2,small?3:16);s.style.cssText=`${left?'left':'right'}:${off}%;top:${r(-4,40)}vh;height:${r(34,62)}vh;width:${small?r(36,56):r(60,100)}px;--dur:${r(5,11).toFixed(1)}s;animation-delay:${(-r(0,9)).toFixed(1)}s`;
   const g=document.createElementNS(NS,'path'),w=document.createElementNS(NS,'path');g.setAttribute('class','g');w.setAttribute('class','w');
   const draw=()=>{const d=path();g.setAttribute('d',d);w.setAttribute('d',d)};draw();s.addEventListener('animationiteration',draw);
   s.append(g,w);wrap.appendChild(s)}
- for(let i=0;i<(innerWidth<600?8:16);i++){const k=document.createElement('i');k.className='spark';k.style.cssText=`left:${r(2,98).toFixed(1)}%;top:${r(2,96).toFixed(1)}%;--s:${r(9,20).toFixed(0)}px;--t:${r(4,9).toFixed(1)}s;--d:${(-r(0,9)).toFixed(1)}s`;wrap.appendChild(k)}
+ for(let i=0;i<(innerWidth<600?5:9);i++){const k=document.createElement('i');k.className='spark';k.style.cssText=`left:${r(2,98).toFixed(1)}%;top:${r(2,96).toFixed(1)}%;--s:${r(9,20).toFixed(0)}px;--t:${r(4,9).toFixed(1)}s;--d:${(-r(0,9)).toFixed(1)}s`;wrap.appendChild(k)}
  document.body.prepend(wrap)}
 if(document.body&&document.body.classList.contains('epic'))buildStorm();

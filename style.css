@@ -197,3 +197,16 @@ html.marble body{background:radial-gradient(900px 480px at 50% -140px,#fff,trans
 .marble .foot,.marble .foot a{color:var(--dim)}
 .menu a.big[href*="online"]{background:linear-gradient(135deg,#6b4a2b,#2b2d4a)}
 .marble .menu a.big[href*="online"]{background:linear-gradient(135deg,#fff,#f1e4d6)}
+
+/* ---------- Performance: fertiges Bild, weniger Animationen ---------- */
+body,html.marble body{background:var(--bg)!important}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 480px at 50% -160px,var(--glow),transparent 72%),url(quartz.jpg) center/cover no-repeat;transform:translateZ(0)}
+html.marble body::before{background:radial-gradient(900px 480px at 50% -140px,#fff,transparent 70%),url(marble.jpg) center/cover no-repeat}
+.epic .menu a::after{animation:none!important}
+.epic .menu a:hover::after,.epic .menu a:focus-visible::after{animation:spin 3s linear infinite!important}
+.hero::before{animation:none!important}
+.storm::before{animation:none!important;display:none}
+.bolt{filter:drop-shadow(0 0 8px var(--gold))!important}
+.spark{filter:none!important}
+.menu a{will-change:auto}
+.overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}

@@ -11,7 +11,7 @@ const PORT=+process.env.PORT||8080;
 if(!process.env.ADMIN_PASSWORD)console.warn('Hinweis: ADMIN_PASSWORD ist nicht gesetzt, der Admin-Login ist deaktiviert.');
 const api=(await import('./netlify/functions/api.mjs')).default;
 
-const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webmanifest':'application/manifest+json','.ico':'image/x-icon','.svg':'image/svg+xml'};
+const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json','.ico':'image/x-icon','.svg':'image/svg+xml'};
 const TEXT=new Set(['.html','.js','.mjs','.css','.webmanifest','.svg']);
 // Nur diese Dateien sind öffentlich: Seiten im Hauptordner sowie js/ und shared/
 const allowed=rel=>{const ext=path.extname(rel);if(!TYPES[ext])return false;const parts=rel.split('/');
