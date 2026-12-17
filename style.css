@@ -153,3 +153,11 @@ canvas{box-shadow:0 0 0 1px var(--line),var(--shadow)}
 .epic .panel{border-color:color-mix(in srgb,var(--teal) 35%,var(--line));box-shadow:var(--shadow),0 0 30px -16px var(--teal)}
 @media (prefers-reduced-motion:reduce){.hero::before,.epic .menu a::after{animation:none}}
 @media (max-width:520px){.hero::before{width:320px;height:320px;margin-left:-160px;top:-90px}}
+
+/* ---------- Quarz-Hintergrund ---------- */
+body{background:radial-gradient(900px 520px at 50% -160px,var(--glow),transparent 72%),url(quartz.svg) center/cover no-repeat,var(--bg);background-attachment:fixed}
+.storm::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,#ffffff12 50%,transparent 60%) 100% 0/300% 100%;animation:sweep 18s ease-in-out infinite}
+@keyframes sweep{to{background-position:0 0}}
+.spark{position:absolute;width:var(--s,14px);height:var(--s,14px);background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;filter:drop-shadow(0 0 4px #fff);animation:twinkle var(--t,5s) ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}85%{opacity:.9;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.storm::before,.spark{animation:none}.spark{opacity:.35}}

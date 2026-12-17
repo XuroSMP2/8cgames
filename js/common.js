@@ -53,5 +53,6 @@ function buildStorm(){
   const g=document.createElementNS(NS,'path'),w=document.createElementNS(NS,'path');g.setAttribute('class','g');w.setAttribute('class','w');
   const draw=()=>{const d=path();g.setAttribute('d',d);w.setAttribute('d',d)};draw();s.addEventListener('animationiteration',draw);
   s.append(g,w);wrap.appendChild(s)}
+ for(let i=0;i<(innerWidth<600?8:16);i++){const k=document.createElement('i');k.className='spark';k.style.cssText=`left:${r(2,98).toFixed(1)}%;top:${r(2,96).toFixed(1)}%;--s:${r(9,20).toFixed(0)}px;--t:${r(4,9).toFixed(1)}s;--d:${(-r(0,9)).toFixed(1)}s`;wrap.appendChild(k)}
  document.body.prepend(wrap)}
 if(document.body&&document.body.classList.contains('epic'))buildStorm();
