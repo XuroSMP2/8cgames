@@ -212,3 +212,25 @@ html.marble body::before{background:radial-gradient(900px 480px at 50% -140px,#f
 .overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .menu .sec{grid-column:1/-1;text-align:left;margin:14px 4px -2px;font-size:1.15rem;letter-spacing:-.01em}
 .marble .menu .sec{color:#8a6215}
+
+/* ---------- Klotzwelt: Inventar und Herstellen ---------- */
+.klp{position:fixed;inset:0;z-index:50;background:#000a;display:grid;place-items:center;padding:8px}
+.klp[hidden]{display:none}
+.kbox{background:#1c1f36;color:#fff;border:2px solid #ffffff33;border-radius:14px;padding:12px;width:min(96vw,760px);max-height:94vh;overflow:auto;display:grid;grid-template-columns:auto 1fr;gap:10px 16px}
+.kbox .kh{grid-column:1/-1;display:flex;gap:10px;align-items:center;justify-content:space-between}.kbox .kh span{flex:1;color:#aab;font-size:.85rem}
+.kg{display:grid;grid-template-columns:repeat(9,40px);gap:3px;margin-bottom:6px}
+.ks{width:40px;height:40px;padding:2px;position:relative;background:#2e3358;border:2px solid #4a5088;border-radius:6px;margin:0;display:grid;place-items:center;color:#fff;box-shadow:none}
+.ks.hot{border-color:#e7c76a}.ks b{position:absolute;right:2px;bottom:0;font-size:.72rem;text-shadow:0 0 3px #000}
+.kr{display:flex;flex-direction:column;gap:5px;max-height:60vh;overflow:auto;min-width:200px}.kr small{color:#aab}
+.kc{display:flex;gap:8px;align-items:center;text-align:left;margin:0;padding:5px 8px;background:#2e3358;color:#fff;border:1px solid #4a5088;box-shadow:none}.kc:disabled{opacity:.4}.kc small{color:#bbc}
+@media (max-width:700px){.kbox{grid-template-columns:1fr}.kg{grid-template-columns:repeat(9,minmax(0,1fr))}.ks{width:100%}}
+.marble .klp,.marble .kbox{color:#fff}.marble .kbox button{color:#fff}
+
+.klp button,.marble .klp button{color:#fff;box-shadow:none;text-shadow:none}
+.klp .ks,.marble .klp .ks{background:#2e3358;border:2px solid #4a5088;padding:2px}
+.klp .ks.hot,.marble .klp .ks.hot{border-color:#e7c76a}
+.klp .ks:hover,.klp .kc:not(:disabled):hover{background:#434a86}
+.klp .kc,.marble .klp .kc{background:#2e3358;border:1px solid #4a5088;width:100%;justify-content:flex-start}
+.klp .kh button,.marble .klp .kh button{background:#c0392b;border:0;min-width:36px;padding:4px 10px}
+.klp .kc canvas,.klp .ks canvas{flex:none}
+.kbox .kr b{display:block}

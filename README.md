@@ -59,3 +59,10 @@ Danach ist die Seite unter `https://<name>.fly.dev` erreichbar, der Admin-Bereic
 - Mit Netlify funktioniert das Projekt weiterhin unverändert.
 
 **Online mit Netlify:** auf app.netlify.com das Repo importieren. Kein Build-Befehl nötig, die Einstellungen stehen in `netlify.toml`.
+
+
+## Neu
+- **Klotzwelt 2.0**: Überlebensmodus mit Herzen, Sturzschaden, Ertrinken und Lava; Inventar und Herstellen mit Werkbank; Spitzhacken und Schwerter in vier Stufen; Höhlen, Erze (Kohle, Eisen, Gold, Diamant); Tag und Nacht mit Monstern; Schweine und Kühe; Laternen; Kreativmodus. Gespeichert wird nur die Weltzahl plus deine Änderungen.
+- **Schach gegen Bot** in vier Stufen (läuft komplett im Browser, `js/schachbot-worker.js`).
+- 8 neue Klassiker: Punktefresser, Ärgere dich nicht, Mühle, Solitär, Keks-Klicker, Farbkarten, Rennfahrer, Schleuderkugel.
+- Startseite mit Bereich „Beliebt" ganz oben.
