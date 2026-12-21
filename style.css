@@ -234,3 +234,38 @@ html.marble body::before{background:radial-gradient(900px 480px at 50% -140px,#f
 .klp .kh button,.marble .klp .kh button{background:#c0392b;border:0;min-width:36px;padding:4px 10px}
 .klp .kc canvas,.klp .ks canvas{flex:none}
 .kbox .kr b{display:block}
+
+/* ---------- Werwolf ---------- */
+.ww{max-width:760px;margin:0 auto;padding:12px 12px 40px;border-radius:18px;color:#fff;transition:background .6s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ww,.ww.lobby{background:linear-gradient(180deg,#1b1f3f,#0e1128)}
+.ww.night{background:radial-gradient(circle at 80% 8%,#e8ecff 0 3%,transparent 3.5%),linear-gradient(180deg,#05071a,#10153a 70%,#1a1f4d)}
+.ww.day{background:linear-gradient(180deg,#5aa9e6,#bfe3ff 60%,#d9f0c2);color:#1b2538}
+.ww.dusk{background:linear-gradient(180deg,#3b1d52,#c0563f 90%)}
+.ww *{box-sizing:border-box}.ww h2,.ww h3,.ww h4{margin:.4em 0}.ww p{margin:.4em 0}
+.ww button{min-height:52px;font-size:1.05rem;margin:4px;border-radius:14px;padding:8px 14px;background:#2e3358;color:#fff;border:2px solid #5560a8;box-shadow:none;cursor:pointer;text-shadow:none}
+.ww.day button{background:#fff;color:#1b2538;border-color:#6aa0d8}
+.ww button.primary{background:linear-gradient(135deg,#e7c76a,#b98a2c);color:#2d2210;border-color:#a67a22;font-weight:800}
+.ww button.big{min-height:60px;font-size:1.15rem;width:100%;margin:6px 0}.ww button.on{outline:4px solid #ffd54a}.ww button:disabled{opacity:.45}
+.ww input,.ww select{width:100%;min-height:52px;font-size:1.1rem;border-radius:12px;border:2px solid #5560a8;background:#fff;color:#111;padding:6px 12px}
+.ww input[type=checkbox]{width:28px;min-height:28px;flex:none}
+.ww label{display:block;margin:10px 0;font-weight:700}.ww .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.ww label.row{font-weight:500}
+.wwcard,.wwprompt{background:#ffffff1c;border:1px solid #ffffff33;border-radius:16px;padding:12px;margin:12px 0}.ww.day .wwcard,.ww.day .wwprompt{background:#ffffffaa}
+.wwhero{text-align:center;padding:16px 8px}.wwhero h2{font-size:2.2rem}
+.wwcode{text-align:center;margin:10px 0}.wwcode .code{font-size:clamp(3rem,16vw,5.5rem);font-weight:900;letter-spacing:.25em;padding-left:.25em;color:#ffd54a;text-shadow:0 0 18px #ffd54a88}
+.wwplayers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.wwpl{position:relative;background:#ffffff1a;border:1px solid #ffffff2e;border-radius:14px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:84px}
+.ww.day .wwpl{background:#ffffffaa}.wwpl.me{border-color:#ffd54a;border-width:2px}.wwpl.dead{opacity:.55;filter:grayscale(.7)}
+.wwpl .av,.wwp .av{font-size:2rem;line-height:1.2}.wwpl small,.wwp small{opacity:.85}.wwpl .rl{background:#0005;border-radius:8px;padding:0 6px;margin-top:2px}
+.wwpl .x{position:absolute;right:0;top:0;min-height:36px;width:36px;padding:0;margin:2px;background:#c0392b;border:0}
+.wwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}
+.wwp{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:84px!important}
+.wwhead{margin-bottom:8px}.wwhead .ph{font-size:1.25rem;font-weight:800}
+.wwtime{position:relative;height:22px;background:#0004;border-radius:11px;overflow:hidden;margin-top:6px}.wwtime #tbar{height:100%;background:linear-gradient(90deg,#ffd54a,#e7803a);transition:width .25s linear}.wwtime span{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:#fff;text-shadow:0 0 3px #000}
+.wwrole{margin:8px 0}.wwrole>button{width:100%;min-height:60px;background:#ffffff22}.wwrole.open>button{background:linear-gradient(135deg,#3a3f80,#5a2e6e);border-color:#ffd54a}.wwmates{padding:4px 8px}
+.wwlog{max-height:260px;overflow:auto;background:#0003;border-radius:12px;padding:6px 12px}.ww.day .wwlog{background:#fff8}
+.wwlog p{border-bottom:1px solid #ffffff1a;padding:3px 0;margin:0}.l-death{font-weight:700}.l-win{font-weight:800;color:#ffd54a}.l-acc{opacity:.9}
+.wwwait,.wwsleep{text-align:center;padding:18px;opacity:.9}.wwok{color:#9be28f;font-weight:700}.ww.day .wwok{color:#157a2b}.wwerr{color:#ff8a80;font-weight:700}.wwsmall{opacity:.85}
+.wwend{text-align:center;padding:18px}.wwend h2{font-size:2rem}
+.wwchat{background:#0003;border-radius:12px;padding:8px;margin:10px 0}.wwchat form{display:flex;gap:6px}.wwchat .msgs{max-height:160px;overflow:auto;margin-bottom:6px}
+.wwhostbar{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.wwhostbar button{flex:1;min-width:160px}
+.wwpage .ww a{color:#ffd54a}

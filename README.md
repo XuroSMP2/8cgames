@@ -66,3 +66,5 @@ Danach ist die Seite unter `https://<name>.fly.dev` erreichbar, der Admin-Bereic
 - **Schach gegen Bot** in vier Stufen (läuft komplett im Browser, `js/schachbot-worker.js`).
 - 8 neue Klassiker: Punktefresser, Ärgere dich nicht, Mühle, Solitär, Keks-Klicker, Farbkarten, Rennfahrer, Schleuderkugel.
 - Startseite mit Bereich „Beliebt" ganz oben.
+
+- **Werwolf** (`werwolf.html`): Raumcode und Spitzname, ohne Konto, für ganze Klassen auf iPads (bis 30 Spieler). Rollen: Werwolf, Dorfbewohner, Seherin, Hexe, Jäger. Spielleitung kann mitspielen oder nur zuschauen (sieht dann alle Rollen), Bots füllen auf. Freier Chat ist standardmäßig aus. Logik: `shared/werwolf.mjs`, Server-Routen: `/api/ww/*`. Räume werden nach 12 Stunden gelöscht.

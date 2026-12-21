@@ -1,6 +1,7 @@
 // Server für Konten, Admin-Bereich und Online-Partien (Netlify Function, Daten in Netlify Blobs)
 import {randomBytes,scryptSync,timingSafeEqual,createHmac} from 'node:crypto';
 import * as R from '../../shared/rules.mjs';
+import * as WW from '../../shared/werwolf.mjs';
 
 let getStore;
 if(process.env.LOCAL_TEST){ // nur für lokale Tests: Speicher im Arbeitsspeicher
@@ -101,6 +102,58 @@ async function matchmake(u0,g){
    await q.setJSON(g,others.filter(e=>e.name!=cand.e.name));return{status:'matched',id:gm.id}}}
  await q.setJSON(g,[...others,{name:u.name,elo,since,t:now}]);return{status:'waiting',n:others.length+1}}
 
+
+// ---------- Werwolf (ohne Konto: Raumcode + Spitzname, Spieler-Schlüssel nur auf dem Gerät) ----------
+const WNAME=/^[\p{L}\p{N} _.-]{2,14}$/u,CODEC='ABCDEFGHJKLMNPQRSTUVWXYZ',WTTL=12*3600*1000;
+const wcode=c=>{c=String(c||'').toUpperCase();if(!/^[A-Z]{4}$/.test(c))fail(404,'Raum nicht gefunden');return c};
+const wname=n=>{n=String(n||'').trim().replace(/\s+/g,' ');if(!WNAME.test(n))fail(400,'Spitzname: 2–14 Zeichen (Buchstaben, Zahlen, Leerzeichen, _ . -)');return n};
+async function wroom(code){const r=await get('ww',code);if(!r)fail(404,'Raum nicht gefunden');return r}
+async function wjoined(code){const ks=(await db('wwj').list({prefix:code+'/'})).blobs.map(x=>x.key.split('/')[1]).sort();
+ return ks.map(k=>{const[t,pid,...n]=k.split('~');return{t,pid,name:decodeURIComponent(n.join('~'))}})}
+async function wpurge(){const now=Date.now();for(const b of(await db('ww').list()).blobs){const r=await get('ww',b.key);if(r&&now-r.created>WTTL){await db('ww').delete(b.key);for(const st of['wwj','wwact'])for(const k of(await db(st).list({prefix:b.key+'/'})).blobs)await db(st).delete(k.key)}}}
+async function wtick(room,now){let ch=false;
+ for(let i=0;i<12;i++){if(room.phase=='lobby'||room.phase=='end')break;const need=WW.needed(room),due=now>=room.deadline||room.skip==room.step;let acts={};
+  if(need.length){const have=(await db('wwact').list({prefix:room.code+'/'+room.step+'/'})).blobs.map(x=>x.key.split('/')[2]);
+   if(!due&&!need.every(p=>have.includes(p)))break;
+   for(const pid of have)acts[pid]=await get('wwact',room.code+'/'+room.step+'/'+pid)}
+  else if(!due)break;
+  if(!WW.advance(room,acts,now))break;ch=true}
+ if(ch)await db('ww').setJSON(room.code,room);return room}
+async function wview(code,pid){const room=await wtick(await wroom(code),Date.now());return WW.view(room,pid,Date.now(),room.phase=='lobby'?await wjoined(code):[])}
+async function wroute(m,b,c,p,body,url){
+ if(b=='create'&&m=='POST'){const name=wname(body.name);await wpurge();const rooms=(await db('ww').list()).blobs.length;if(rooms>=400)fail(503,'Gerade sind zu viele Räume offen. Bitte später noch einmal.');
+  let code;for(let i=0;i<30;i++){code=Array.from({length:4},()=>CODEC[randomBytes(1)[0]%CODEC.length]).join('');if(!await get('ww',code))break}
+  const pid=randomBytes(12).toString('hex'),plays=body.plays!==false,room=WW.newRoom(code,pid,name,plays,randomBytes(4).readUInt32BE(),Date.now());await db('ww').setJSON(code,room);
+  if(plays)await db('wwj').setJSON(code+'/'+Date.now().toString(36)+'~'+pid+'~'+encodeURIComponent(name),{});return{code,pid}}
+ if(b=='join'&&m=='POST'){const code=wcode(body.code),room=await wroom(code),name=wname(body.name);if(room.phase!='lobby')fail(409,'Das Spiel hat schon begonnen.');
+  const js=await wjoined(code);if(js.length+room.bots>=WW.MAX)fail(409,'Der Raum ist voll.');if(js.some(j=>j.name.toLowerCase()==name.toLowerCase()))fail(409,'Dieser Spitzname ist schon vergeben.');
+  const pid=body.pid&&/^[a-f0-9]{24}$/.test(body.pid)&&js.find(j=>j.pid==body.pid)?body.pid:randomBytes(12).toString('hex');
+  if(!js.some(j=>j.pid==pid))await db('wwj').setJSON(code+'/'+Date.now().toString(36)+'~'+pid+'~'+encodeURIComponent(name),{});return{code,pid}}
+ if(b=='room'&&c&&m=='GET'){return wview(wcode(c),String(url.searchParams.get('pid')||''))}
+ if(b=='room'&&c&&p[3]=='act'&&m=='POST'){const code=wcode(c),pid=String(body.pid||''),a=String(body.a||''),t=body.t==null?null:String(body.t);let room=await wroom(code);const now=Date.now();
+  const isHost=room.host.pid==pid;
+  if(room.phase=='lobby'){const js=await wjoined(code);if(!isHost&&a!='leave')fail(403,'Nur die Spielleitung darf das.');
+   if(a=='addbot'){room.bots=Math.min(WW.MAX-js.length,Math.max(0,room.bots+Math.max(1,Math.min(10,+body.n||1))))}
+   else if(a=='delbot'){room.bots=Math.max(0,room.bots-Math.max(1,Math.min(10,+body.n||1)))}
+   else if(a=='settings'){if(typeof body.chat=='boolean')room.settings.chat=body.chat;if(WW.TEMPO[body.tempo])room.settings.tempo=body.tempo}
+   else if(a=='kick'){const j=js.find(x=>x.name==t&&x.pid!=pid);if(j)for(const k of(await db('wwj').list({prefix:code+'/'})).blobs)if(k.key.split('/')[1].startsWith(j.t+'~'+j.pid+'~'))await db('wwj').delete(k.key)}
+   else if(a=='start'){const err=WW.start(room,js,now);if(err)fail(400,err)}
+   else fail(400,'Unbekannte Aktion');
+   await db('ww').setJSON(code,room);return wview(code,pid)}
+  room=await wtick(room,now);
+  if(isHost&&['skip','end','again','settings'].includes(a)){
+   if(a=='skip')room.skip=room.step;else if(a=='end'||a=='again'){WW.again(room);for(const k of(await db('wwj').list({prefix:code+'/'})).blobs){} }
+   else{if(typeof body.chat=='boolean')room.settings.chat=body.chat;if(WW.TEMPO[body.tempo])room.settings.tempo=body.tempo}
+   await db('ww').setJSON(code,room);return wview(code,pid)}
+  const me=room.players.find(x=>x.pid&&x.pid==pid);if(!me)fail(403,'Du spielst in diesem Raum nicht mit.');
+  if(body.step!=null&&+body.step!=room.step&&WW.CORE.has(a))return wview(code,pid);
+  const err=WW.check(room,me,a,t);if(err)fail(409,err);
+  if(WW.CORE.has(a))await db('wwact').setJSON(code+'/'+room.step+'/'+pid,{a,t});
+  else if(a=='accuse'){room.acc[me.id]=t;room.log.push({d:room.day,k:'acc',t:me.name+' verdächtigt '+room.players.find(x=>x.id==t).name+'.'});await db('ww').setJSON(code,room)}
+  else if(a=='say'){const txt=String(body.txt||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,120);if(txt){room.chat.push({n:me.name,t:txt});if(room.chat.length>80)room.chat.shift();await db('ww').setJSON(code,room)}}
+  return wview(code,pid)}
+ fail(404,'Nicht gefunden')}
+
 // ---------- Routen ----------
 async function route(req,p,m,body,url){const[a,b,c]=p;
  if(a=='settings'&&m=='GET')return{registration:(await settings()).registration!==false};
@@ -109,6 +162,7 @@ async function route(req,p,m,body,url){const[a,b,c]=p;
  if(a=='login'&&m=='POST'){const u=await login(body.name,body.password);return{token:await sign(u),user:pub(u)}}
  if(a=='leaderboard'&&m=='GET'){const g=url.searchParams.get('g');if(!TYPES[g])fail(400,'Unbekanntes Spiel');const all=await Promise.all((await db('users').list()).blobs.map(x=>get('users',x.key)));
   return{list:all.filter(u=>u&&!u.banned&&u.r?.[g]?.n>0).sort((x,y)=>y.r[g].elo-x.r[g].elo).slice(0,25).map(u=>({name:u.name,elo:u.r[g].elo,n:u.r[g].n,w:u.r[g].w,l:u.r[g].l,d:u.r[g].d}))}}
+ if(a=='ww')return wroute(m,b,c,p,body,url);
  if(a=='game'&&b&&!c&&m=='GET')return view(await load(b));
  if(a=='scores'&&m=='GET'){const g=url.searchParams.get('g');
   if(!g)return{games:[...new Set((await db('scores').list()).blobs.map(x=>x.key.split('/')[0]))]};
