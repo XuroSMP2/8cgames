@@ -15,7 +15,7 @@ function timer(){if(!V||!$('tbar'))return;const left=Math.max(0,V.left-(Date.now
 setInterval(timer,250);
 // ---------- Erzähler (liest nur auf dem Gerät der Spielleitung vor) ----------
 const TTS='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;let narr=false,spk={code:'',sig:null,step:-1};
-const clean=t=>t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s*·\s*/g,', ').replace(/\s+/g,' ').trim();
+const clean=t=>t.replace(/\s*\(Bot\)/g,'').replace(/^\W*Wunder:\s*/u,'').replace(/Er oder sie war ([^.]*)\./,'Die Rolle war: $1.').replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s*·\s*/g,', ').replace(/\s+/g,' ').trim();
 function voice(){const vs=speechSynthesis.getVoices().filter(v=>/^de/i.test(v.lang));return vs.find(v=>/anna|markus|petra|yannick|stefan|google deutsch/i.test(v.name))||vs[0]||null}
 function speak(texts){if(!TTS||!narr)return;for(const t of texts){const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';const v=voice();if(v)u.voice=v;u.rate=.92;u.pitch=.85;speechSynthesis.speak(u)}}
 const lsig=v=>v.log.length?(e=>e.d+'|'+e.k+'|'+e.t)(v.log[v.log.length-1]):null;
@@ -29,7 +29,7 @@ function narrate(v){if(!v)return;
   else if(e.k=='day')first.push('Der Tag bricht an. Das Dorf erwacht. Alle öffnen die Augen.');
   else if(e.k=='vote')out.push(t.startsWith('Stimmen:')?'Die Stimmen: '+t.slice(8).trim():/^Abstimmung/.test(t)?'Es ist Zeit für die Abstimmung. Wer soll das Dorf verlassen?':t);
   else if(e.k=='death'||e.k=='win'||e.k=='info')out.push(t)}
- if(v.step!=spk.step&&v.step-spk.step<=2){const ph=v.phase;
+ if(v.step!=spk.step){const ph=v.phase;
   if(ph=='wolves')out.push('Die Werwölfe erwachen und suchen sich ein Opfer.');
   else if(ph=='seer')out.push('Die Werwölfe schlafen wieder ein. Die Seherin erwacht und zeigt auf einen Spieler.');
   else if(ph=='witch'&&total>=7)out.push('Die Seherin schläft wieder ein. Die Hexe erwacht und entscheidet über ihre Tränke.');
